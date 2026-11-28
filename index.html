@@ -492,32 +492,89 @@
       background: rgba(255,255,255,0.3);
     }
 
-    /* === НОВЫЕ СТИЛИ ДЛЯ ПРОФИЛЯ === */
+    /* === НОВЫЕ СТИЛИ ДЛЯ ПРОФИЛЯ (ПОЛНЫЙ ЭКРАН) === */
     .profile-modal-content {
       background: var(--bg) !important;
       border: 2px solid var(--ac);
-      border-radius: 15px;
-      box-shadow: 0 0 30px rgba(0,0,0,0.8);
+      border-radius: 20px;
+      box-shadow: 0 0 50px rgba(0,0,0,0.9);
       transition: border-color 0.3s, box-shadow 0.3s;
-    }
-    .profile-admin-frame {
-      border: 3px solid #ff0000 !important;
-      box-shadow: 0 0 50px rgba(255,0,0,0.4) !important;
-    }
-    .profile-hacker-frame {
-      border: 3px solid #00ff41 !important;
-      box-shadow: 0 0 50px rgba(0,255,65,0.4) !important;
+      width: 98vw !important;
+      height: 96vh !important;
+      max-width: none !important;
+      max-height: none !important;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
 
+    /* Элитные обводки для ADMIN и HACKER */
+    .profile-admin-frame {
+      border: 4px solid #ff0000 !important;
+      box-shadow: 0 0 50px rgba(255,0,0,0.6), inset 0 0 30px rgba(255,0,0,0.2) !important;
+      animation: pulseAdmin 2s infinite alternate;
+    }
+    @keyframes pulseAdmin {
+      0% { box-shadow: 0 0 20px rgba(255,0,0,0.4), inset 0 0 10px rgba(255,0,0,0.1); }
+      100% { box-shadow: 0 0 60px rgba(255,0,0,0.8), inset 0 0 40px rgba(255,0,0,0.4); }
+    }
+    .profile-hacker-frame {
+      border: 4px solid #00ff41 !important;
+      box-shadow: 0 0 50px rgba(0,255,65,0.6), inset 0 0 30px rgba(0,255,65,0.2) !important;
+      animation: pulseHacker 2s infinite alternate;
+    }
+    @keyframes pulseHacker {
+      0% { box-shadow: 0 0 20px rgba(0,255,65,0.4), inset 0 0 10px rgba(0,255,65,0.1); }
+      100% { box-shadow: 0 0 60px rgba(0,255,65,0.8), inset 0 0 40px rgba(0,255,65,0.4); }
+    }
+
+    /* Сетка профиля */
+    .profile-stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; padding: 0 20px 20px;
+    }
+    .stat-card {
+      background: rgba(0,0,0,0.3); padding: 15px; border-radius: 12px; border: 1px solid var(--bor); display: flex; flex-direction: column; justify-content: center;
+    }
+    .stat-card div:first-child { font-size: 0.85rem; color: var(--mu); margin-bottom: 5px; }
+    .stat-card div:last-child {
+      font-size: clamp(1rem, 2.5vw, 1.6rem); /* Адаптивный шрифт чтобы не багались цифры */
+      font-weight: 800;
+      color: var(--ac);
+      word-break: break-all;
+      line-height: 1.1;
+    }
+
+    /* Вкладки профиля */
+    .profile-tabs {
+      display: flex; gap: 10px; padding: 0 20px; margin-bottom: 20px; border-bottom: 1px solid var(--bor); padding-bottom: 10px;
+    }
+    .profile-tabs button {
+      flex: 1; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--bor); border-radius: 10px; color: var(--mu); font-weight: bold; cursor: pointer; transition: 0.2s; font-family: 'Montserrat', sans-serif;
+    }
+    .profile-tabs button.active {
+      background: var(--ac); color: #000; border-color: var(--ac);
+    }
+    .profile-tab-content {
+      display: none; padding: 0 20px 20px; flex: 1; overflow-y: auto;
+    }
+    .profile-tab-content.active {
+      display: block;
+    }
+    .profile-tab-content::-webkit-scrollbar { width: 6px; }
+    .profile-tab-content::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+
+    /* Достижения */
     .achievement-item {
-      min-width: 140px;
       background: rgba(255,255,255,0.05);
       border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 10px;
-      padding: 10px;
+      border-radius: 12px;
+      padding: 15px;
       text-align: center;
       opacity: 0.5;
       transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
     .achievement-item.unlocked {
       opacity: 1;
@@ -525,22 +582,24 @@
       background: rgba(16,185,129,0.1);
       box-shadow: 0 0 10px rgba(16,185,129,0.2);
     }
-    .ach-icon { font-size: 2rem; margin-bottom: 5px; }
-    .ach-name { font-weight: bold; font-size: 0.9rem; color: var(--tx); }
-    .ach-desc { font-size: 0.7rem; color: var(--mu); }
+    .ach-icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .ach-name { font-weight: bold; font-size: 1rem; color: var(--tx); margin-bottom: 5px; }
+    .ach-desc { font-size: 0.8rem; color: var(--mu); }
 
+    /* Префиксы */
     .prefix-item {
-      padding: 5px 12px;
+      padding: 8px 16px;
       border: 2px solid #fff;
-      border-radius: 15px;
+      border-radius: 20px;
       cursor: pointer;
       font-weight: bold;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       transition: 0.2s;
       background: rgba(0,0,0,0.2);
+      display: flex; align-items: center; gap: 5px;
     }
     .prefix-item:hover { transform: scale(1.05); }
-    .prefix-item.active { box-shadow: 0 0 10px currentColor; background: rgba(255,255,255,0.1); }
+    .prefix-item.active { box-shadow: 0 0 15px currentColor; background: rgba(255,255,255,0.15); }
 
     .matrix-digit-profile {
       position: absolute;
@@ -603,12 +662,13 @@
       #soundContainer { top: 10px; right: 10px; }
       #soundToggle { width: 35px; height: 35px; font-size: 16px; }
       #volumeSlider { width: 60px; }
+      .profile-modal-content { width: 100vw !important; height: 100vh !important; border-radius: 0; border: none !important; }
+      .profile-stats-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
 <body class="th-dark">
-  <!-- БАННЕР ЛИХОРАДКИ -->
-  <div id="feverBanner" style="display:none;">🔥 БОБРОВАЯ ЛИХОРАДКА! x2 ДОХОД! <span id="feverTimer">60</span>с 🔥</div>
+  <div id="feverBanner" style="display:none;">🔥 БОБРОВАЯ ЛИХОРАДКА! x10 ДОХОД! <span id="feverTimer">60</span>с 🔥</div>
 
   <div id="banScreen">
     <h1>ВЫ ЗАБАНЕНЫ</h1>
@@ -686,71 +746,60 @@
     <div class="footer-credit">Created by <span>Hori_Zon</span></div>
   </div>
 
-  <!-- НОВЫЙ ПРОФИЛЬ -->
+  <!-- НОВЫЙ ПРОФИЛЬ (С ВКЛАДКАМИ) -->
   <div class="modal-overlay" id="profileModal">
-    <div class="modal profile-modal-content" style="max-width: 900px; width: 95%; max-height: 90vh; overflow-y: auto; position: relative;">
+    <div class="modal profile-modal-content" id="profileModalContent">
       <div id="matrix-bg-profile" style="position: absolute; top:0; left:0; width:100%; height:100%; overflow:hidden; pointer-events:none; z-index:0;"></div>
-      <button class="modal-close" id="closeProfileBtn" style="position: absolute; top: 15px; right: 15px; z-index: 10;">✕</button>
+      
+      <button class="modal-close" id="closeProfileBtn" style="position: absolute; top: 15px; right: 15px; z-index: 10; font-size: 2rem;">✕</button>
 
-      <div class="profile-header" style="position: relative; z-index: 1; display: flex; align-items: center; gap: 20px; padding: 20px;">
+      <!-- Шапка профиля -->
+      <div class="profile-header" style="position: relative; z-index: 1; display: flex; align-items: center; gap: 30px; padding: 30px 40px 10px;">
         <div class="avatar-container" style="position: relative;">
-          <img id="profileAvatarImg" src="" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--ac); display: none;">
-          <div id="profileAvatarPlaceholder" style="width: 100px; height: 100px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 2rem; border: 3px solid var(--ac);">🦫</div>
-          <button id="uploadAvatarBtn" style="margin-top: 10px; padding: 5px 10px; font-size: 0.8rem; background: var(--ac); color: #000; border: none; border-radius: 5px; cursor: pointer; display: block; width: 100%; font-weight: bold;">Сменить аватар</button>
+          <img id="profileAvatarImg" src="" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--ac); display: none;">
+          <div id="profileAvatarPlaceholder" style="width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 4px solid var(--ac);">🦫</div>
+          <button id="uploadAvatarBtn" style="margin-top: 15px; padding: 8px 12px; font-size: 0.9rem; background: var(--ac); color: #000; border: none; border-radius: 8px; cursor: pointer; display: block; width: 100%; font-weight: bold; transition: 0.2s;">Сменить аватар</button>
           <input type="file" id="avatarInput" accept="image/*" style="display: none;">
         </div>
         <div class="profile-info" style="flex: 1;">
-          <h2 style="margin: 0; font-size: 2rem; color: var(--tx);" id="profNick">Никнейм</h2>
-          <p style="color: var(--mu); margin: 5px 0;">ID: <span id="profId"></span></p>
-          <div id="profilePrefixDisplay" style="display: inline-block; padding: 5px 15px; border-radius: 20px; border: 2px solid #aaa; font-weight: bold; font-size: 1.1rem; margin-top: 5px;">Префикс</div>
-          <button id="editNickBtn" style="margin-top: 10px; padding: 5px 10px; background: rgba(255,255,255,0.1); border: 1px solid var(--bor); color: var(--tx); border-radius: 5px; cursor: pointer;">✏️ Сменить ник</button>
+          <h2 style="margin: 0; font-size: clamp(2rem, 4vw, 3rem); color: var(--tx); font-family: 'Montserrat', sans-serif; text-shadow: 0 0 10px rgba(255,255,255,0.2);" id="profNick">Никнейм</h2>
+          <p style="color: var(--mu); margin: 5px 0; font-size: 1.1rem;">ID: <span id="profId" style="font-family: monospace;">-</span></p>
+          <div style="display: flex; gap: 15px; align-items: center; margin-top: 10px;">
+            <div id="profilePrefixDisplay" style="display: inline-block; padding: 8px 20px; border-radius: 30px; border: 2px solid #aaa; font-weight: bold; font-size: 1.2rem; font-family: 'Montserrat', sans-serif; box-shadow: 0 0 10px currentColor;">Префикс</div>
+            <button id="editNickBtn" style="padding: 8px 15px; background: rgba(255,255,255,0.1); border: 1px solid var(--bor); color: var(--tx); border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s;">✏️ Сменить ник</button>
+          </div>
         </div>
       </div>
 
-      <div class="profile-stats-grid" style="position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; padding: 0 20px 20px;">
-        <div class="stat-card" style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; border: 1px solid var(--bor);">
-          <div style="font-size: 0.8rem; color: var(--mu);">Всего заработано</div>
-          <div style="font-size: 1.5rem; font-weight: bold; color: var(--ac);" id="profTotalScore">0</div>
-        </div>
-        <div class="stat-card" style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; border: 1px solid var(--bor);">
-          <div style="font-size: 0.8rem; color: var(--mu);">Время в игре</div>
-          <div style="font-size: 1.5rem; font-weight: bold; color: var(--tx);" id="profTime">0м</div>
-        </div>
-        <div class="stat-card" style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; border: 1px solid var(--bor);">
-          <div style="font-size: 0.8rem; color: var(--mu);">Лучший CPS</div>
-          <div style="font-size: 1.5rem; font-weight: bold; color: var(--tx);" id="profBestKps">0</div>
-        </div>
-        <div class="stat-card" style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; border: 1px solid var(--bor);">
-          <div style="font-size: 0.8rem; color: var(--mu);">Вознесений</div>
-          <div style="font-size: 1.5rem; font-weight: bold; color: var(--tx);" id="profAscensions">0</div>
-        </div>
-        <div class="stat-card" style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; border: 1px solid var(--bor);">
-          <div style="font-size: 0.8rem; color: var(--mu);">Монеты</div>
-          <div style="font-size: 1.5rem; font-weight: bold; color: #ffd700;" id="profCoins">0</div>
-        </div>
-        <div class="stat-card" style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; border: 1px solid var(--bor);">
-          <div style="font-size: 0.8rem; color: var(--mu);">Кликов</div>
-          <div style="font-size: 1.5rem; font-weight: bold; color: var(--tx);" id="profClicks">0</div>
-        </div>
-        <div class="stat-card" style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; border: 1px solid var(--bor);">
-          <div style="font-size: 0.8rem; color: var(--mu);">За клик</div>
-          <div style="font-size: 1.5rem; font-weight: bold; color: var(--tx);" id="profPerClick">1</div>
-        </div>
-        <div class="stat-card" style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; border: 1px solid var(--bor);">
-          <div style="font-size: 0.8rem; color: var(--mu);">В секунду</div>
-          <div style="font-size: 1.5rem; font-weight: bold; color: var(--tx);" id="profPerSec">0</div>
+      <!-- Вкладки -->
+      <div class="profile-tabs" style="position: relative; z-index: 1;">
+        <button class="active" data-ptab="stats">📊 Статистика</button>
+        <button data-ptab="prefixes">👑 Префиксы</button>
+        <button data-ptab="achievements">🏆 Достижения</button>
+      </div>
+
+      <!-- Контент вкладок -->
+      <div class="profile-tab-content active" id="ptab-stats" style="position: relative; z-index: 1;">
+        <div class="profile-stats-grid">
+          <div class="stat-card"><div>Всего заработано</div><div id="profTotalScore">0</div></div>
+          <div class="stat-card"><div>Время в игре</div><div id="profTime">0м</div></div>
+          <div class="stat-card"><div>Лучший CPS</div><div id="profBestKps">0</div></div>
+          <div class="stat-card"><div>Вознесений</div><div id="profAscensions">0</div></div>
+          <div class="stat-card"><div>Монеты</div><div id="profCoins" style="color: #ffd700;">0</div></div>
+          <div class="stat-card"><div>Кликов</div><div id="profClicks">0</div></div>
+          <div class="stat-card"><div>За клик</div><div id="profPerClick">1</div></div>
+          <div class="stat-card"><div>В секунду</div><div id="profPerSec">0</div></div>
         </div>
       </div>
 
-      <div style="position: relative; z-index: 1; padding: 0 20px 20px;">
-        <h3 style="color: var(--tx); margin-bottom: 10px;">🏆 Достижения</h3>
-        <div id="achievementsList" style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px;"></div>
+      <div class="profile-tab-content" id="ptab-prefixes" style="position: relative; z-index: 1;">
+        <div id="prefixList" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;"></div>
       </div>
 
-      <div style="position: relative; z-index: 1; padding: 0 20px 20px;">
-        <h3 style="color: var(--tx); margin-bottom: 10px;">👑 Префиксы</h3>
-        <div id="prefixList" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+      <div class="profile-tab-content" id="ptab-achievements" style="position: relative; z-index: 1;">
+        <div id="achievementsList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;"></div>
       </div>
+
     </div>
   </div>
 
@@ -787,44 +836,56 @@
     </div>
   </div>
 
+  <!-- МОДАЛКА ИГРОКА (ДЛЯ ПРОСМОТРА ЧУЖИХ ПРОФИЛЕЙ) -->
   <div class="modal-overlay" id="playerStatsModal">
-    <div class="modal">
-      <button class="modal-close" id="closePlayerStatsBtn">✕</button>
-      <h3 id="playerStatsTitle">Статистика игрока</h3>
+    <div class="modal profile-modal-content" id="playerProfileModalContent" style="position:relative;">
+      <div id="matrix-bg-player-profile" style="position: absolute; top:0; left:0; width:100%; height:100%; overflow:hidden; pointer-events:none; z-index:0;"></div>
+      <button class="modal-close" id="closePlayerStatsBtn" style="position: absolute; top: 15px; right: 15px; z-index: 10; font-size: 2rem;">✕</button>
 
-      <div class="player-tabs" id="playerTabs">
-        <button class="active" data-tab="stats">📊 Статистика</button>
-        <button data-tab="device" id="deviceTabBtn" style="display:none;">💻 Устройство</button>
-        <button data-tab="identity" id="identityTabBtn" style="display:none;">🕵️ Личность</button>
+      <!-- Шапка чужого профиля -->
+      <div class="profile-header" style="position: relative; z-index: 1; display: flex; align-items: center; gap: 30px; padding: 30px 40px 10px;">
+        <div class="avatar-container" style="position: relative;">
+          <img id="statAvatarImg" src="" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--ac); display: none;">
+          <div id="statAvatarPlaceholder" style="width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 4px solid var(--ac);">🦦</div>
+        </div>
+        <div class="profile-info" style="flex: 1;">
+          <h2 style="margin: 0; font-size: clamp(2rem, 4vw, 3rem); color: var(--tx); font-family: 'Montserrat', sans-serif; text-shadow: 0 0 10px rgba(255,255,255,0.2);" id="statNick">Никнейм</h2>
+          <p style="color: var(--mu); margin: 5px 0; font-size: 1.1rem;">ID: <span id="statId" style="font-family: monospace;">-</span></p>
+          <div style="display: flex; gap: 15px; align-items: center; margin-top: 10px;">
+            <div id="statPrefixDisplay" style="display: inline-block; padding: 8px 20px; border-radius: 30px; border: 2px solid #aaa; font-weight: bold; font-size: 1.2rem; font-family: 'Montserrat', sans-serif; box-shadow: 0 0 10px currentColor;">Префикс</div>
+          </div>
+        </div>
       </div>
 
-      <div id="playerTabStats">
-        <div class="profile-row"><span>ID:</span><span id="statId" style="user-select:all; cursor:pointer;" title="Скопировать">-</span></div>
-        <div class="profile-row"><span>Ник:</span><span id="statNick">-</span></div>
-        <div class="profile-row"><span>Всего бобров:</span><span id="statScore">0</span></div>
-        <div class="profile-row"><span>Время:</span><span id="statTime">0ч 0м 0с</span></div>
-        <div class="profile-row"><span>Лучший КПС:</span><span id="statKps">0</span></div>
-        <div class="profile-row"><span>Вознесений:</span><span id="statAsc">0</span></div>
-        <div class="profile-row"><span>Монеты:</span><span id="statCoins">0</span></div>
+      <!-- Вкладки чужого профиля -->
+      <div class="profile-tabs" style="position: relative; z-index: 1;">
+        <button class="active" data-ptab="stats">📊 Статистика</button>
+        <button data-ptab="prefixes">👑 Префиксы</button>
+        <button data-ptab="achievements">🏆 Достижения</button>
       </div>
 
-      <div id="playerTabDevice" style="display:none;">
-        <div class="profile-row"><span>Тип устройства:</span><span id="devType">-</span></div>
-        <div class="profile-row"><span>Операционная система:</span><span id="devOS">-</span></div>
-        <div class="profile-row"><span>Браузер:</span><span id="devBrowser">-</span></div>
-        <div class="profile-row"><span>Разрешение экрана:</span><span id="devScreen">-</span></div>
-        <div class="profile-row"><span>Язык системы:</span><span id="devLang">-</span></div>
-        <div class="profile-row"><span>Часовой пояс:</span><span id="devTZ">-</span></div>
-        <div class="profile-row"><span>Ядер CPU:</span><span id="devCores">-</span></div>
-        <div class="profile-row"><span>ОЗУ (прибл.):</span><span id="devRAM">-</span></div>
-        <div class="profile-row"><span>Последний визит:</span><span id="devLastSeen">-</span></div>
+      <!-- Контент чужого профиля -->
+      <div class="profile-tab-content active" id="ptab-stat-stats" style="position: relative; z-index: 1;">
+        <div class="profile-stats-grid">
+          <div class="stat-card"><div>Всего заработано</div><div id="statScore">0</div></div>
+          <div class="stat-card"><div>Время в игре</div><div id="statTime">0м</div></div>
+          <div class="stat-card"><div>Лучший CPS</div><div id="statKps">0</div></div>
+          <div class="stat-card"><div>Вознесений</div><div id="statAsc">0</div></div>
+          <div class="stat-card"><div>Монеты</div><div id="statCoins" style="color: #ffd700;">0</div></div>
+          <div class="stat-card"><div>Кликов</div><div id="statClicks">0</div></div>
+          <div class="stat-card"><div>За клик</div><div id="statPerClick">1</div></div>
+          <div class="stat-card"><div>В секунду</div><div id="statPerSec">0</div></div>
+        </div>
       </div>
 
-      <div id="playerTabIdentity" style="display:none;">
-        <div class="profile-row"><span>ID:</span><span id="idId">-</span></div>
-        <div class="profile-row"><span>IP:</span><span id="idIp">-</span></div>
-        <div class="profile-row"><span>User-Agent:</span><span id="idUa" style="font-size:0.7rem; word-break:break-all;">-</span></div>
+      <div class="profile-tab-content" id="ptab-stat-prefixes" style="position: relative; z-index: 1;">
+        <div id="statPrefixList" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;"></div>
       </div>
+
+      <div class="profile-tab-content" id="ptab-stat-achievements" style="position: relative; z-index: 1;">
+        <div id="statAchievementsList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;"></div>
+      </div>
+
     </div>
   </div>
 
@@ -851,7 +912,7 @@
         <button id="admRestoreStatsBtn" style="background:#0ea5e9; color:#fff; border:none; padding:10px; border-radius:8px; font-weight:800; cursor:pointer;">ВЕРНУТЬ СТАТИСТИКУ</button>
       </div>
 
-      <button id="adminFeverBtn" style="width:100%; padding:12px; background:rgba(255,0,0,0.2); border:1px solid #ff0000; color:#ff0000; border-radius:10px; font-weight:700; cursor:pointer; margin-top:10px;">🔥 БОБРОВАЯ ЛИХОРАДКА (x2 на 60с)</button>
+      <button id="adminFeverBtn" style="width:100%; padding:12px; background:rgba(255,0,0,0.2); border:1px solid #ff0000; color:#ff0000; border-radius:10px; font-weight:700; cursor:pointer; margin-top:10px;">🔥 БОБРОВАЯ ЛИХОРАДКА (x10 на 60с)</button>
 
       <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:20px; padding-top:20px; border-top:1px solid var(--bor);">
         <input type="text" id="admBanReason" placeholder="Причина бана" style="grid-column:1/-1; padding:8px; background:rgba(0,0,0,0.3); border:1px solid var(--dg); color:var(--tx); border-radius:6px; outline:none;">
@@ -1015,7 +1076,7 @@
 
     let angerThreshold = 100;
 
-    // === СПИСОК ПРЕФИКСОВ ===
+    // === СПИСОК ПРЕФИКСОВ (С ЦВЕТАМИ) ===
     const PREFIXES = [
         { id: 'nub', name: 'Нуб бобр', req: 0, color: '#aaa', frame: 'none', effect: 'none' },
         { id: 'p1', name: 'Малыш', req: 1000, color: '#8bc34a', frame: 'none', effect: 'none' },
@@ -1248,7 +1309,6 @@
       else autoClickerRate = 0;
     }
 
-    // ФИКС №6: Полный сброс данных при forceReset
     function fullResetLocalData() {
       score = 0; perClick = 1; perSec = 0; totalTaps = 0; tapsIntoAnger = 0;
       totalScoreEarned = 0; bestKps = 0; playTime = 0; ascensions = 0;
@@ -1271,7 +1331,6 @@
       renderShop(currentShopTab);
     }
 
-    // === СИНХРОНИЗАЦИЯ С БАЗОЙ (ДОБАВЛЕНЫ ПРЕФИКСЫ И АВАТАРКИ) ===
     async function loadServerProfile() {
       if (!db || !nickname) return;
       try {
@@ -1299,7 +1358,6 @@
           return;
         }
 
-        // СИНХРОНИЗАЦИЯ ПРЕФИКСОВ И АВАТАРОК
         if (d.currentPrefix) currentPrefix = d.currentPrefix;
         if (d.currentPrefixId) currentPrefixId = d.currentPrefixId;
         if (d.currentAvatar) currentAvatar = d.currentAvatar;
@@ -1325,7 +1383,6 @@
           save();
           renderStats();
           renderShop(currentShopTab);
-          // ФИКС: пушим lastAdminEdit обратно в облако
           syncCloud();
         }
       } catch(e) { console.warn('loadServerProfile', e); }
@@ -1355,7 +1412,6 @@
 
     const cost = u => Math.floor(u.cost * Math.pow(u.m, u.lvl));
 
-    // === МАГАЗИН (С ФИКСОМ ПРОКРУТКИ) ===
     function renderShop(tab) {
       currentShopTab = tab;
       const list = $('shopList');
@@ -1384,9 +1440,6 @@
         };
         list.appendChild(div);
       });
-      // ПРИНУДИТЕЛЬНАЯ ПРОКРУТКА ВВЕРХ ПРИ СМЕНЕ ВКЛАДКИ
-      const shopContainer = document.querySelector('.shop-content') || list.parentElement;
-      if (shopContainer) shopContainer.scrollTop = 0;
     }
 
     function refreshShopButtons() {
@@ -1410,7 +1463,6 @@
       $('perClick').textContent = fmt(perClick);
       $('perSec').textContent = fmt(perSec);
       $('kps').textContent = kps;
-      // ФИКС: comboInfo обновляется всегда
       $('comboInfo').textContent = 'До злости ' + (angerThreshold - tapsIntoAnger) + ' тапов';
 
       if (ascensions > 0) {
@@ -1425,14 +1477,12 @@
         $('multBox').style.display = 'none';
         $('coinBox').style.display = 'none';
         $('openAscShopBtn').style.display = 'none';
-        // ФИКС: убираем show при ascensions = 0
         document.getElementById('ascendTab').classList.remove('show');
         document.getElementById('coinsTab').classList.remove('show');
       }
       const lastBought = upClick[upClick.length - 1].lvl > 0 || upAuto[upAuto.length - 1].lvl > 0;
       $('ascendBtn').style.display = lastBought ? 'inline-block' : 'none';
 
-      // ОБНОВЛЕНИЕ ПРОФИЛЯ В РЕАЛЬНОМ ВРЕМЕНИ
       updateProfileUI();
     }
 
@@ -1482,7 +1532,6 @@
       score += bonus; totalScoreEarned += bonus;
       spawnFx(window.innerWidth/2, window.innerHeight/2, '+' + fmt(bonus) + ' (ЗЛОСТЬ)');
       startGrab();
-      // ФИКС: если startGrab не сработал, hint возвращается
       if (!isGrabbing) {
         setTimeout(() => { if (!isGrabbing) $('hint').textContent = 'Кликай по бобру!'; }, 1000);
       }
@@ -1564,7 +1613,6 @@
             device: deviceType,
             deviceInfo: deviceInfo,
             lastSeen: Date.now(),
-            // НОВЫЕ ПОЛЯ
             currentAvatar, currentPrefix, currentPrefixId,
             achievements: userAchievements
           });
@@ -1598,7 +1646,6 @@
           device: deviceType,
           deviceInfo: deviceInfo,
           lastSeen: Date.now(),
-          // НОВЫЕ ПОЛЯ
           currentAvatar, currentPrefix, currentPrefixId,
           achievements: userAchievements
         };
@@ -1608,7 +1655,6 @@
       } catch(e) { console.warn('syncCloud error', e); }
     }
 
-    // === ПРОВЕРКА БАНОВ ===
     let banUnsub = null;
     function checkBan() {
       if (!db || !nickname) return;
@@ -1651,13 +1697,12 @@
       });
     }
 
-    // === ГЛАВНЫЙ ЦИКЛ (ОБЁРНУТ В TRY/CATCH) ===
     let lastT = performance.now(), lastUi = 0, lastKps = 0, lastSync = 0, autoAcc = 0;
     function loop(now) {
       try {
         let dt = (now - lastT) / 1000;
         lastT = now;
-        if (document.hidden) { dt = 0; autoAcc = 0; } // ФИКС: не копим в фоне
+        if (document.hidden) { dt = 0; autoAcc = 0; }
         if (dt > 0.5) dt = 0.5;
         const isBanned = document.body.classList.contains('banned');
         if (nickname && !document.hidden && !isBanned) playTime += dt;
@@ -1692,11 +1737,20 @@
       requestAnimationFrame(loop);
     }
 
-    // === ПРОФИЛЬ (НОВЫЙ) ===
+    // === ПРОФИЛЬ ===
+    let currentTab = 'stats';
+    document.querySelectorAll('#profileModal .profile-tabs button').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('#profileModal .profile-tabs button').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        document.querySelectorAll('#profileModal .profile-tab-content').forEach(x => x.classList.remove('active'));
+        $('ptab-' + b.dataset.ptab).classList.add('active');
+      };
+    });
+
     function updateProfileUI() {
       if (!document.getElementById('profileModal').classList.contains('active')) return;
 
-      // Обновляем статы в профиле
       $('profTotalScore').textContent = fmt(totalScoreEarned);
       $('profTime').textContent = fmtT(playTime);
       $('profBestKps').textContent = bestKps;
@@ -1706,7 +1760,6 @@
       $('profPerClick').textContent = fmt(perClick);
       $('profPerSec').textContent = fmt(perSec);
 
-      // Аватарка
       const avatarImg = $('profileAvatarImg');
       if (currentAvatar) {
         avatarImg.src = currentAvatar;
@@ -1717,31 +1770,27 @@
         $('profileAvatarPlaceholder').style.display = 'flex';
       }
 
-      // Префикс
       const prefObj = PREFIXES.find(p => p.id === currentPrefixId) || PREFIXES[0];
       const prefDisplay = $('profilePrefixDisplay');
       prefDisplay.textContent = prefObj.name;
       prefDisplay.style.color = prefObj.color;
       prefDisplay.style.borderColor = prefObj.color;
 
-      // Рамка и эффекты
-      const modal = $('profileModal');
-      modal.className = 'modal-overlay active'; // Reset
+      const modalContent = $('profileModalContent');
+      modalContent.className = 'modal profile-modal-content';
       if (prefObj.frame === 'red') {
-        modal.classList.add('profile-admin-frame');
+        modalContent.classList.add('profile-admin-frame');
         startMatrixEffect('matrix-bg-profile', true);
       } else if (prefObj.frame === 'green') {
-        modal.classList.add('profile-hacker-frame');
+        modalContent.classList.add('profile-hacker-frame');
         startMatrixEffect('matrix-bg-profile', false);
       } else {
         stopMatrixEffect();
       }
 
-      // Ачивки
       renderAchievements();
     }
 
-    // === АЧИВКИ ===
     function checkAchievements() {
       let newUnlocked = false;
       ACHIEVEMENTS.forEach(a => {
@@ -1749,7 +1798,6 @@
           if (a.check()) {
             userAchievements.push(a.id);
             newUnlocked = true;
-            // Уведомление
             const notif = document.createElement('div');
             notif.className = 'achievement-toast';
             notif.innerHTML = `<span>${a.icon}</span> <div><b>Ачивка!</b><br>${a.name}</div>`;
@@ -1781,7 +1829,6 @@
       });
     }
 
-    // === ПРЕФИКСЫ ===
     function renderPrefixList() {
       const list = $('prefixList');
       if (!list) return;
@@ -1815,7 +1862,6 @@
       });
     }
 
-    // === МАТРИЦА ===
     let profileMatrixInterval = null;
     function startMatrixEffect(containerId, red) {
       stopMatrixEffect();
@@ -1824,7 +1870,7 @@
       container.innerHTML = '';
       const chars = red ? ['1', '0'] : ['ア','イ','ウ','エ','オ','カ','キ','ク','ケ','コ','サ','シ','ス','セ','ソ'];
       profileMatrixInterval = setInterval(() => {
-        if (!document.getElementById('profileModal').classList.contains('active')) {
+        if (!document.getElementById('profileModal').classList.contains('active') && !document.getElementById('playerStatsModal').classList.contains('active')) {
           stopMatrixEffect();
           return;
         }
@@ -1841,11 +1887,10 @@
     }
     function stopMatrixEffect() {
       if (profileMatrixInterval) { clearInterval(profileMatrixInterval); profileMatrixInterval = null; }
-      const c = $('matrix-bg-profile');
-      if (c) c.innerHTML = '';
+      const c1 = $('matrix-bg-profile'); if (c1) c1.innerHTML = '';
+      const c2 = $('matrix-bg-player-profile'); if (c2) c2.innerHTML = '';
     }
 
-    // === ОБРАБОТЧИКИ ===
     let lastTouch = 0;
     $('beaver-wrap').addEventListener('click', e => {
       if (isGrabbing) return;
@@ -1877,7 +1922,6 @@
       };
     });
 
-    // === ОТКРЫТИЕ ПРОФИЛЯ ===
     $('openProfileBtn').onclick = () => {
       $('profId').textContent = userId;
       $('profNick').textContent = nickname || '—';
@@ -1890,7 +1934,6 @@
       stopMatrixEffect();
     };
 
-    // === ЗАГРУЗКА АВАТАРКИ ===
     $('uploadAvatarBtn').onclick = () => {
       $('avatarInput').click();
     };
@@ -1916,7 +1959,6 @@
       reader.readAsDataURL(file);
     };
 
-    // === СМЕНА НИКА ===
     $('editNickBtn').onclick = async (e) => {
       e.stopPropagation();
       if (!nickname) return;
@@ -1930,23 +1972,18 @@
         if (snap.exists() && snap.val().id !== userId) {
           return alert('Этот ник уже занят!');
         }
-        // ФИКС: не удаляем прогресс, а переносим
         const oldNick = nickname;
         const oldSnap = await get(ref(db, 'players/' + oldNick));
         const oldData = oldSnap.exists() ? oldSnap.val() : {};
-        // Меняем ник
         nickname = v;
         try { localStorage.setItem('beaver_nick', v); } catch(e) {}
-        // Удаляем старую запись
         await remove(ref(db, 'players/' + oldNick));
-        // Создаём новую с сохранённым прогрессом
         await set(ref(db, 'players/' + v), {
           ...oldData,
           id: userId,
           nickname: v,
           lastSeen: Date.now()
         });
-        // Загружаем серверный профиль (чтобы не потерять прогресс)
         await loadServerProfile();
         $('currentNickDisplay').textContent = nickname;
         $('profNick').textContent = nickname;
@@ -1955,7 +1992,6 @@
       }
     };
 
-    // === МАГАЗИН ТЕМ ===
     $('openThemesBtn').onclick = () => { renderThemes(); $('themesModal').classList.add('active'); };
     $('closeThemesBtn').onclick = () => $('themesModal').classList.remove('active');
 
@@ -2170,6 +2206,7 @@
           adminEl.className = 'lb-item admin-row';
           let displayVal = (k === 'playTime') ? fmtT(adminValue) : fmt(adminValue);
           adminEl.innerHTML = `<span class="rank">👑</span><span class="name">${adminNick} <span style="font-size:0.7rem;">(${ADMIN_ID})</span></span><span class="score">${displayVal}</span>`;
+          adminEl.onclick = () => showPlayerStats(adminData);
           $('leaderboardList').appendChild(adminEl);
         }
 
@@ -2180,7 +2217,6 @@
           v = (k === 'playTime') ? fmtT(v) : fmt(v);
           let deviceIcon = p.device === 'mobile' ? '📱' : (p.device === 'tablet' ? '📲' : '💻');
 
-          // ДОБАВЛЯЕМ АВАТАРКУ И ПРЕФИКС В ТАБЛИЦУ
           let avatarHtml = p.currentAvatar ? `<img src="${p.currentAvatar}" style="width:20px;height:20px;border-radius:50%;vertical-align:middle;margin-right:5px;">` : '';
           let prefixHtml = p.currentPrefix ? `<span style="color:${PREFIXES.find(pr=>pr.id===p.currentPrefixId)?.color || '#fff'};font-weight:bold;margin-right:5px;">[${p.currentPrefix}]</span>` : '';
 
@@ -2213,86 +2249,115 @@
       $('statKps').textContent = p.bestKps || 0;
       $('statAsc').textContent = p.ascensions || 0;
       $('statCoins').textContent = p.coins || 0;
+      $('statClicks').textContent = p.totalTaps || 0;
+      $('statPerClick').textContent = fmt(p.perClick || 1);
+      $('statPerSec').textContent = fmt(p.perSec || 0);
 
-      if (isAdmin && p.deviceInfo) {
-        $('deviceTabBtn').style.display = 'block';
-        const di = p.deviceInfo;
-        $('devType').textContent = di.type === 'mobile' ? '📱 Телефон' : (di.type === 'tablet' ? '📲 Планшет' : '💻 ПК');
-        $('devOS').textContent = di.os || 'Неизвестно';
-        $('devBrowser').textContent = di.browser || 'Неизвестно';
-        $('devScreen').textContent = di.screen || 'Неизвестно';
-        $('devLang').textContent = di.lang || 'Неизвестно';
-        $('devTZ').textContent = di.tz || 'Неизвестно';
-        $('devCores').textContent = di.cores || 'Неизвестно';
-        $('devRAM').textContent = di.ram || 'Неизвестно';
-        $('devLastSeen').textContent = p.lastSeen ? new Date(p.lastSeen).toLocaleString('ru-RU') : 'Неизвестно';
+      // Аватарка чужого профиля
+      const statAvatar = $('statAvatarImg');
+      if (p.currentAvatar) {
+        statAvatar.src = p.currentAvatar;
+        statAvatar.style.display = 'block';
+        $('statAvatarPlaceholder').style.display = 'none';
       } else {
-        $('deviceTabBtn').style.display = 'none';
+        statAvatar.style.display = 'none';
+        $('statAvatarPlaceholder').style.display = 'flex';
       }
 
-      if (isAdmin) {
-        $('identityTabBtn').style.display = 'block';
-        $('idId').textContent = p.id || '-';
-        $('idIp').textContent = p.deviceInfo?.ip || 'Нет данных';
-        $('idUa').textContent = p.deviceInfo?.ua || 'Нет данных';
+      // Префикс чужого профиля
+      const prefObj = PREFIXES.find(pr => pr.id === p.currentPrefixId) || PREFIXES[0];
+      const statPrefDisplay = $('statPrefixDisplay');
+      statPrefDisplay.textContent = prefObj.name;
+      statPrefDisplay.style.color = prefObj.color;
+      statPrefDisplay.style.borderColor = prefObj.color;
+
+      // Эффекты чужого профиля
+      const statModal = $('playerProfileModalContent');
+      statModal.className = 'modal profile-modal-content';
+      if (prefObj.frame === 'red') {
+        statModal.classList.add('profile-admin-frame');
+        startMatrixEffect('matrix-bg-player-profile', true);
+      } else if (prefObj.frame === 'green') {
+        statModal.classList.add('profile-hacker-frame');
+        startMatrixEffect('matrix-bg-player-profile', false);
       } else {
-        $('identityTabBtn').style.display = 'none';
+        stopMatrixEffect();
       }
 
-      document.querySelectorAll('#playerTabs button').forEach(b => b.classList.remove('active'));
-      document.querySelector('#playerTabs button[data-tab="stats"]').classList.add('active');
-      $('playerTabStats').style.display = 'block';
-      $('playerTabDevice').style.display = 'none';
-      $('playerTabIdentity').style.display = 'none';
+      // Рендер списка префиксов чужого профиля
+      const statPrefixList = $('statPrefixList');
+      statPrefixList.innerHTML = '';
+      PREFIXES.forEach(pref => {
+        let available = false;
+        if (pref.req === -1) available = (pref.id === 'admin' && p.id === ADMIN_ID) || (pref.id === 'hacker' && p.id === ADMIN_ID);
+        else available = p.totalScoreEarned >= pref.req;
+        if (!available) return;
+        const isCurrent = p.currentPrefixId === pref.id;
+        const div = document.createElement('div');
+        div.className = 'prefix-item' + (isCurrent ? ' active' : '');
+        div.style.borderColor = pref.color;
+        div.style.color = pref.color;
+        div.innerHTML = `<span>${pref.name}</span> ${isCurrent ? '✓' : ''}`;
+        div.style.cursor = 'default';
+        statPrefixList.appendChild(div);
+      });
+
+      // Рендер ачивок чужого профиля
+      const statAchList = $('statAchievementsList');
+      statAchList.innerHTML = '';
+      ACHIEVEMENTS.forEach(a => {
+        const unlocked = (p.achievements || []).includes(a.id);
+        const div = document.createElement('div');
+        div.className = 'achievement-item' + (unlocked ? ' unlocked' : '');
+        div.innerHTML = `
+          <div class="ach-icon">${unlocked ? a.icon : '🔒'}</div>
+          <div class="ach-info">
+            <div class="ach-name">${a.name}</div>
+            <div class="ach-desc">${a.desc}</div>
+          </div>
+        `;
+        statAchList.appendChild(div);
+      });
+
+      // Переключение вкладок
+      document.querySelectorAll('#playerStatsModal .profile-tabs button').forEach(b => {
+        b.onclick = () => {
+          document.querySelectorAll('#playerStatsModal .profile-tabs button').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          document.querySelectorAll('#playerStatsModal .profile-tab-content').forEach(x => x.classList.remove('active'));
+          $('ptab-stat-' + b.dataset.ptab).classList.add('active');
+        };
+      });
 
       $('playerStatsModal').classList.add('active');
     }
-    $('closePlayerStatsBtn').onclick = () => $('playerStatsModal').classList.remove('active');
-
-    document.querySelectorAll('#playerTabs button').forEach(b => {
-      b.onclick = () => {
-        document.querySelectorAll('#playerTabs button').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        if (b.dataset.tab === 'stats') {
-          $('playerTabStats').style.display = 'block';
-          $('playerTabDevice').style.display = 'none';
-          $('playerTabIdentity').style.display = 'none';
-        } else if (b.dataset.tab === 'device') {
-          $('playerTabStats').style.display = 'none';
-          $('playerTabDevice').style.display = 'block';
-          $('playerTabIdentity').style.display = 'none';
-        } else if (b.dataset.tab === 'identity') {
-          $('playerTabStats').style.display = 'none';
-          $('playerTabDevice').style.display = 'none';
-          $('playerTabIdentity').style.display = 'block';
-        }
-      };
-    });
+    $('closePlayerStatsBtn').onclick = () => {
+      $('playerStatsModal').classList.remove('active');
+      stopMatrixEffect();
+    };
 
     $('openAdminBtn').onclick = () => $('adminModal').classList.add('active');
     $('closeAdminBtn').onclick = () => $('adminModal').classList.remove('active');
 
-    // === БОБРОВАЯ ЛИХОРАДКА ===
     $('adminFeverBtn').onclick = async () => {
         if (!isAdmin) return;
-        if (!confirm('Запустить Бобровую Лихорадку для ВСЕХ игроков? (x2 доход на 60 секунд)')) return;
+        if (!confirm('Запустить Бобровую Лихорадку для ВСЕХ игроков? (x10 доход на 60 секунд)')) return;
         try {
             await set(ref(db, 'global/fever'), {
                 active: true,
-                multiplier: 2,
+                multiplier: 10,
                 endTime: Date.now() + 60000
             });
             alert('Лихорадка запущена!');
         } catch(e) { alert('Ошибка: ' + e.message); }
     };
 
-    // Слушатель глобальной лихорадки
     if (db) {
         onValue(ref(db, 'global/fever'), (snap) => {
             const d = snap.val();
             if (d && d.active && d.endTime > Date.now()) {
                 globalFeverActive = true;
-                globalFeverMultiplier = d.multiplier || 2;
+                globalFeverMultiplier = d.multiplier || 10;
                 $('feverBanner').style.display = 'block';
                 $('feverTimer').textContent = Math.ceil((d.endTime - Date.now()) / 1000);
             } else {
@@ -2303,7 +2368,6 @@
         });
     }
 
-    // === ОСТАЛЬНЫЕ АДМИН-ФУНКЦИИ ===
     $('openPlayerListBtn').onclick = async () => {
       if (!db) return;
       const listEl = $('adminPlayerList');
@@ -2324,7 +2388,6 @@
       } catch(e) { listEl.innerHTML = '<p style="color:var(--dg)">Ошибка</p>'; }
     };
 
-    // ФИКС: getTarget объявлена ДО использования
     async function getTarget() {
       const v = $('adminTarget').value.trim();
       if (!v || !db) return null;
@@ -2395,7 +2458,6 @@
     $('doBanBtn').onclick = async () => {
       const p = await getTarget();
       if (!p) return alert('Игрок не найден');
-      // ФИКС: проверка, не забанен ли уже
       const banSnap = await get(ref(db, 'bans/' + p.nickname));
       if (banSnap.exists()) return alert('Игрок уже забанен!');
       const reason = $('admBanReason').value.trim() || 'Нарушение правил';
@@ -2446,7 +2508,6 @@
       const snap = await get(ref(db, 'snapshots/reset/' + p.nickname));
       if (!snap.exists()) return alert('Нет снимка.');
       const before = snap.val().before;
-      // ФИКС: не перезаписываем id
       const currentSnap = await get(ref(db, 'players/' + p.nickname));
       const currentId = currentSnap.exists() ? currentSnap.val().id : before.id;
       before.id = currentId;
@@ -2476,20 +2537,17 @@
     $('ascendBtn').onclick = () => {
       if (!confirm('Сбросить прогресс и получить +x0.5 к множителю и 10 монет?')) return;
       ascensions++;
-      // ФИКС: multiplier пересчитывается, а не += 0.5
       multiplier = 1 + (ascensions * 0.5);
       coins += 10;
       score = 0; perClick = 1; perSec = 0; totalTaps = 0; tapsIntoAnger = 0;
       totalScoreEarned = 0; bestKps = 0; playTime = 0;
       upClick.forEach(u => u.lvl = 0);
       upAuto.forEach(u => u.lvl = 0);
-      // ФИКС: убраны лишние вызовы u.f()
       syncCloud(); save(); renderStats(); renderShop('click');
       document.getElementById('ascendTab').classList.add('show');
       document.getElementById('coinsTab').classList.add('show');
     };
 
-    // === ЗАПУСК ===
     load();
     renderShop('click');
     renderStats();
@@ -2534,7 +2592,6 @@
           }
           const banSnap = await get(ref(db, 'bans/' + v));
           if (banSnap.exists()) {
-            // ФИКС: если аккаунт удалён, разрешаем создать новый
             if (banSnap.val().reason === 'Аккаунт удалён администратором') {
               await remove(ref(db, 'bans/' + v));
             } else {
@@ -2551,7 +2608,6 @@
         $('currentNickDisplay').textContent = v;
         $('nicknameScreen').style.display = 'none';
 
-        // ФИКС: сначала loadServerProfile, потом syncCloud
         await loadServerProfile();
         await syncCloud();
         checkBan();
@@ -2583,7 +2639,6 @@
             let ips = snap.exists() ? snap.val() : [];
             if (!ips.includes(nickname)) {
               ips.push(nickname);
-              // ФИКС: ограничиваем массив 50 записями
               if (ips.length > 50) ips = ips.slice(-50);
               await set(ref(db, 'ip_logs/' + ip), ips);
             }
