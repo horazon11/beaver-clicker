@@ -7,6 +7,10 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Nunito:wght@400;700;900&display=swap');
 
+    /* ФИКС: Скрываем ползунки (скроллбары) везде, но прокрутка работает */
+    ::-webkit-scrollbar { width: 0px; height: 0px; background: transparent; }
+    * { scrollbar-width: none; -ms-overflow-style: none; }
+
     :root {
       --bg: #0f172a;
       --bg-g: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
@@ -31,217 +35,57 @@
     body.th-a100  { --bg:#000; --bg-g:radial-gradient(circle,#400 0%,#000 100%); --pan:rgba(20,0,0,.9); --bor:#f00; --ac:#f00; --tx:#fff; --mu:#faa; --gl:#fff; }
 
     body.th-admin {
-      --bg: #000;
-      --bg-g: #000;
-      --pan: rgba(30, 0, 0, 0.9);
-      --bor: #ff0000;
-      --ac: #ff0000;
-      --tx: #ffffff;
-      --mu: #ff6666;
-      --dg: #ff0000;
-      --gl: #ff0000;
+      --bg: #000; --bg-g: #000; --pan: rgba(30, 0, 0, 0.9); --bor: #ff0000; --ac: #ff0000; --tx: #ffffff; --mu: #ff6666; --dg: #ff0000; --gl: #ff0000;
     }
     body.th-admin #bg { display: none; }
     body.th-admin #matrix-bg { display: block; }
-
-    body.th-admin .btn-main,
-    body.th-admin .btn-admin,
-    body.th-admin .btn-ascend,
-    body.th-admin .shop-tabs button,
-    body.th-admin .modal-close,
-    body.th-admin .upgrade button,
-    body.th-admin .nick-container button,
-    body.th-admin .modal button {
-        background: #000 !important;
-        border: 2px solid #ff0000 !important;
-        color: #ff0000 !important;
-        box-shadow: 0 0 10px rgba(255, 0, 0, 0.4) !important;
-        text-shadow: 0 0 5px rgba(255, 0, 0, 0.8) !important;
+    body.th-admin .btn-main, body.th-admin .btn-admin, body.th-admin .btn-ascend, body.th-admin .shop-tabs button, body.th-admin .modal-close, body.th-admin .upgrade button, body.th-admin .nick-container button, body.th-admin .modal button {
+        background: #000 !important; border: 2px solid #ff0000 !important; color: #ff0000 !important; box-shadow: 0 0 10px rgba(255, 0, 0, 0.4) !important; text-shadow: 0 0 5px rgba(255, 0, 0, 0.8) !important;
     }
-    body.th-admin .btn-main:hover,
-    body.th-admin .btn-admin:hover,
-    body.th-admin .btn-ascend:hover,
-    body.th-admin .shop-tabs button:hover,
-    body.th-admin .modal button:hover {
-        background: rgba(255, 0, 0, 0.1) !important;
-        box-shadow: 0 0 20px rgba(255, 0, 0, 0.8) !important;
+    body.th-admin .btn-main:hover, body.th-admin .btn-admin:hover, body.th-admin .btn-ascend:hover, body.th-admin .shop-tabs button:hover, body.th-admin .modal button:hover {
+        background: rgba(255, 0, 0, 0.1) !important; box-shadow: 0 0 20px rgba(255, 0, 0, 0.8) !important;
     }
-    body.th-admin .shop-tabs button.active {
-        background: #ff0000 !important;
-        color: #000 !important;
-        text-shadow: none !important;
-    }
-    body.th-admin .upgrade button {
-        background: #000 !important;
-        border: 1px solid #ff0000 !important;
-        color: #ff0000 !important;
-    }
-    body.th-admin .upgrade button:disabled {
-        background: #111 !important;
-        border-color: #333 !important;
-        color: #555 !important;
-        box-shadow: none !important;
-        text-shadow: none !important;
-    }
-    body.th-admin .upgrade.affordable {
-        background: rgba(255, 0, 0, 0.05) !important;
-        border-color: #ff0000 !important;
-    }
-    body.th-admin .stat-box {
-        background: rgba(20, 0, 0, 0.8) !important;
-        border-color: #ff0000 !important;
-    }
-    body.th-admin .stat-box span {
-        color: #ff0000 !important;
-        text-shadow: 0 0 5px #ff0000;
-    }
+    body.th-admin .shop-tabs button.active { background: #ff0000 !important; color: #000 !important; text-shadow: none !important; }
+    body.th-admin .upgrade button { background: #000 !important; border: 1px solid #ff0000 !important; color: #ff0000 !important; }
+    body.th-admin .upgrade button:disabled { background: #111 !important; border-color: #333 !important; color: #555 !important; box-shadow: none !important; text-shadow: none !important; }
+    body.th-admin .upgrade.affordable { background: rgba(255, 0, 0, 0.05) !important; border-color: #ff0000 !important; }
+    body.th-admin .stat-box { background: rgba(20, 0, 0, 0.8) !important; border-color: #ff0000 !important; }
+    body.th-admin .stat-box span { color: #ff0000 !important; text-shadow: 0 0 5px #ff0000; }
 
     body.th-hacker {
-      --bg: #000;
-      --bg-g: #000;
-      --pan: rgba(0, 20, 0, 0.9);
-      --bor: #00ff41;
-      --ac: #00ff41;
-      --tx: #ffffff;
-      --mu: #66ff66;
-      --dg: #00ff41;
-      --gl: #00ff41;
+      --bg: #000; --bg-g: #000; --pan: rgba(0, 20, 0, 0.9); --bor: #00ff41; --ac: #00ff41; --tx: #ffffff; --mu: #66ff66; --dg: #00ff41; --gl: #00ff41;
     }
     body.th-hacker #bg { display: none; }
     body.th-hacker #matrix-bg-hacker { display: block; }
-
-    body.th-hacker .btn-main,
-    body.th-hacker .btn-admin,
-    body.th-hacker .btn-ascend,
-    body.th-hacker .shop-tabs button,
-    body.th-hacker .modal-close,
-    body.th-hacker .upgrade button,
-    body.th-hacker .nick-container button,
-    body.th-hacker .modal button {
-        background: #000 !important;
-        border: 2px solid #00ff41 !important;
-        color: #00ff41 !important;
-        box-shadow: 0 0 10px rgba(0, 255, 65, 0.4) !important;
-        text-shadow: 0 0 5px rgba(0, 255, 65, 0.8) !important;
+    body.th-hacker .btn-main, body.th-hacker .btn-admin, body.th-hacker .btn-ascend, body.th-hacker .shop-tabs button, body.th-hacker .modal-close, body.th-hacker .upgrade button, body.th-hacker .nick-container button, body.th-hacker .modal button {
+        background: #000 !important; border: 2px solid #00ff41 !important; color: #00ff41 !important; box-shadow: 0 0 10px rgba(0, 255, 65, 0.4) !important; text-shadow: 0 0 5px rgba(0, 255, 65, 0.8) !important;
     }
-    body.th-hacker .btn-main:hover,
-    body.th-hacker .btn-admin:hover,
-    body.th-hacker .btn-ascend:hover,
-    body.th-hacker .shop-tabs button:hover,
-    body.th-hacker .modal button:hover {
-        background: rgba(0, 255, 65, 0.1) !important;
-        box-shadow: 0 0 20px rgba(0, 255, 65, 0.8) !important;
+    body.th-hacker .btn-main:hover, body.th-hacker .btn-admin:hover, body.th-hacker .btn-ascend:hover, body.th-hacker .shop-tabs button:hover, body.th-hacker .modal button:hover {
+        background: rgba(0, 255, 65, 0.1) !important; box-shadow: 0 0 20px rgba(0, 255, 65, 0.8) !important;
     }
-    body.th-hacker .shop-tabs button.active {
-        background: #00ff41 !important;
-        color: #000 !important;
-        text-shadow: none !important;
-    }
-    body.th-hacker .upgrade button {
-        background: #000 !important;
-        border: 1px solid #00ff41 !important;
-        color: #00ff41 !important;
-    }
-    body.th-hacker .upgrade button:disabled {
-        background: #111 !important;
-        border-color: #333 !important;
-        color: #555 !important;
-        box-shadow: none !important;
-        text-shadow: none !important;
-    }
-    body.th-hacker .upgrade.affordable {
-        background: rgba(0, 255, 65, 0.05) !important;
-        border-color: #00ff41 !important;
-    }
-    body.th-hacker .stat-box {
-        background: rgba(0, 20, 0, 0.8) !important;
-        border-color: #00ff41 !important;
-    }
-    body.th-hacker .stat-box span {
-        color: #00ff41 !important;
-        text-shadow: 0 0 5px #00ff41;
-    }
+    body.th-hacker .shop-tabs button.active { background: #00ff41 !important; color: #000 !important; text-shadow: none !important; }
+    body.th-hacker .upgrade button { background: #000 !important; border: 1px solid #00ff41 !important; color: #00ff41 !important; }
+    body.th-hacker .upgrade button:disabled { background: #111 !important; border-color: #333 !important; color: #555 !important; box-shadow: none !important; text-shadow: none !important; }
+    body.th-hacker .upgrade.affordable { background: rgba(0, 255, 65, 0.05) !important; border-color: #00ff41 !important; }
+    body.th-hacker .stat-box { background: rgba(0, 20, 0, 0.8) !important; border-color: #00ff41 !important; }
+    body.th-hacker .stat-box span { color: #00ff41 !important; text-shadow: 0 0 5px #00ff41; }
 
     body.th-forest {
-      --bg: #0b1a12;
-      --bg-g: radial-gradient(circle at center, #143620 0%, #06110b 100%);
-      --pan: rgba(15, 40, 25, 0.85);
-      --bor: #2d6a4f;
-      --ac: #52b788;
-      --tx: #e6f4ea;
-      --mu: #74c69d;
-      --dg: #e76f51;
-      --gl: #f4a261;
+      --bg: #0b1a12; --bg-g: radial-gradient(circle at center, #143620 0%, #06110b 100%); --pan: rgba(15, 40, 25, 0.85); --bor: #2d6a4f; --ac: #52b788; --tx: #e6f4ea; --mu: #74c69d; --dg: #e76f51; --gl: #f4a261;
     }
     body.th-forest #bg { opacity: 1; }
     body.th-forest #forest-fx { display: block; }
-    body.th-forest .leaf {
-      position: absolute;
-      top: -50px;
-      font-size: 24px;
-      color: #52b788;
-      text-shadow: 0 0 8px #2d6a4f;
-      animation: leafFall linear forwards;
-      pointer-events: none;
-      z-index: -1;
-    }
-    @keyframes leafFall {
-      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
-    }
-
-    body.th-forest .waves-container {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 80px;
-      z-index: -1;
-      pointer-events: none;
-    }
-    body.th-forest .wave {
-      position: absolute;
-      bottom: 0;
-      width: 200%;
-      height: 100%;
-      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%2340c4f0" fill-opacity="0.6" d="M0,160L48,170.7C96,181,192,203,288,208C384,213,480,203,576,181.3C672,160,768,128,864,133.3C960,139,1056,181,1152,186.7C1248,192,1344,160,1392,144L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
-      background-size: cover;
-      animation: waveMove 10s linear infinite;
-    }
-    body.th-forest .wave:nth-child(2) {
-      bottom: 10px;
-      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%2380d4f0" fill-opacity="0.4" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,213.3C672,224,768,224,864,208C960,192,1056,160,1152,160C1248,160,1344,192,1392,208L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
-      animation: waveMove 7s linear infinite reverse;
-    }
-    @keyframes waveMove {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    body.th-forest .btn-main,
-    body.th-forest .btn-admin,
-    body.th-forest .btn-ascend {
-        background: rgba(45, 106, 79, 0.2) !important;
-        border-color: #52b788 !important;
-        color: #52b788 !important;
-    }
-    body.th-forest .btn-main:hover,
-    body.th-forest .btn-admin:hover,
-    body.th-forest .btn-ascend:hover {
-        background: rgba(45, 106, 79, 0.4) !important;
-    }
-    body.th-forest .shop-tabs button.active {
-        background: #52b788 !important;
-        color: #06110b !important;
-        border-color: #52b788 !important;
-    }
-    body.th-forest .upgrade.affordable {
-        border-color: #52b788 !important;
-        background: rgba(45, 106, 79, 0.1) !important;
-    }
-    body.th-forest .upgrade button {
-        background: linear-gradient(135deg, #2d6a4f, #1b4332) !important;
-    }
+    body.th-forest .leaf { position: absolute; top: -50px; font-size: 24px; color: #52b788; text-shadow: 0 0 8px #2d6a4f; animation: leafFall linear forwards; pointer-events: none; z-index: -1; }
+    @keyframes leafFall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+    body.th-forest .waves-container { position: fixed; bottom: 0; left: 0; width: 100%; height: 80px; z-index: -1; pointer-events: none; }
+    body.th-forest .wave { position: absolute; bottom: 0; width: 200%; height: 100%; background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%2340c4f0" fill-opacity="0.6" d="M0,160L48,170.7C96,181,192,203,288,208C384,213,480,203,576,181.3C672,160,768,128,864,133.3C960,139,1056,181,1152,186.7C1248,192,1344,160,1392,144L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>'); background-size: cover; animation: waveMove 10s linear infinite; }
+    body.th-forest .wave:nth-child(2) { bottom: 10px; background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%2380d4f0" fill-opacity="0.4" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,213.3C672,224,768,224,864,208C960,192,1056,160,1152,160C1248,160,1344,192,1392,208L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>'); animation: waveMove 7s linear infinite reverse; }
+    @keyframes waveMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    body.th-forest .btn-main, body.th-forest .btn-admin, body.th-forest .btn-ascend { background: rgba(45, 106, 79, 0.2) !important; border-color: #52b788 !important; color: #52b788 !important; }
+    body.th-forest .btn-main:hover, body.th-forest .btn-admin:hover, body.th-forest .btn-ascend:hover { background: rgba(45, 106, 79, 0.4) !important; }
+    body.th-forest .shop-tabs button.active { background: #52b788 !important; color: #06110b !important; border-color: #52b788 !important; }
+    body.th-forest .upgrade.affordable { border-color: #52b788 !important; background: rgba(45, 106, 79, 0.1) !important; }
+    body.th-forest .upgrade button { background: linear-gradient(135deg, #2d6a4f, #1b4332) !important; }
     body.th-forest .stat-box span { color: #52b788; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -260,32 +104,10 @@
     @keyframes piston { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(30px,30px) scale(1.1); } }
 
     #matrix-bg { position: fixed; inset: 0; z-index: -2; pointer-events: none; display: none; overflow: hidden; background: #000; }
-    .matrix-digit {
-      position: absolute;
-      top: -50px;
-      font-family: 'Courier New', monospace;
-      font-weight: 900;
-      font-size: 24px;
-      color: #ff0000;
-      text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 0 0 20px #ff0000;
-      animation: fallDown linear forwards;
-    }
-
+    .matrix-digit { position: absolute; top: -50px; font-family: 'Courier New', monospace; font-weight: 900; font-size: 24px; color: #ff0000; text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 0 0 20px #ff0000; animation: fallDown linear forwards; }
     #matrix-bg-hacker { position: fixed; inset: 0; z-index: -2; pointer-events: none; display: none; overflow: hidden; background: #000; }
-    .hacker-digit {
-      position: absolute;
-      top: -50px;
-      font-family: 'Courier New', monospace;
-      font-weight: 900;
-      font-size: 24px;
-      color: #00ff41;
-      text-shadow: 0 0 5px #00ff41, 0 0 10px #00ff41, 0 0 20px #00ff41;
-      animation: fallDown linear forwards;
-    }
-    @keyframes fallDown {
-      0% { transform: translateY(0); opacity: 1; }
-      100% { transform: translateY(110vh); opacity: 0; }
-    }
+    .hacker-digit { position: absolute; top: -50px; font-family: 'Courier New', monospace; font-weight: 900; font-size: 24px; color: #00ff41; text-shadow: 0 0 5px #00ff41, 0 0 10px #00ff41, 0 0 20px #00ff41; animation: fallDown linear forwards; }
+    @keyframes fallDown { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(110vh); opacity: 0; } }
 
     #forest-fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: none; overflow: hidden; }
 
@@ -326,9 +148,7 @@
     .shop-tabs button { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid var(--bor); color: var(--mu); padding: 8px; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 0.85rem; transition: 0.2s; }
     .shop-tabs button.active { background: var(--ac); color: #000; border-color: var(--ac); }
 
-    #shopList { overflow-y: auto; overflow-x: hidden; padding-right: 5px; flex: 1; scrollbar-width: thin; }
-    #shopList::-webkit-scrollbar { width: 6px; }
-    #shopList::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+    #shopList { overflow-y: auto; overflow-x: hidden; padding-right: 5px; flex: 1; }
 
     .upgrade { background: rgba(0,0,0,0.4); border: 1px solid var(--bor); border-radius: 12px; padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; transition: 0.2s; }
     .upgrade.affordable { border-color: var(--ac); background: rgba(16,185,129,0.05); }
@@ -351,30 +171,9 @@
     .profile-row span:first-child { color: var(--mu); }
     .profile-row span:last-child { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--ac); }
 
-    .player-tabs {
-      display: flex;
-      gap: 5px;
-      margin-bottom: 15px;
-      border-bottom: 1px solid var(--bor);
-      padding-bottom: 10px;
-    }
-    .player-tabs button {
-      flex: 1;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--bor);
-      color: var(--mu);
-      padding: 8px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.85rem;
-      transition: 0.2s;
-    }
-    .player-tabs button.active {
-      background: var(--ac);
-      color: #000;
-      border-color: var(--ac);
-    }
+    .player-tabs { display: flex; gap: 5px; margin-bottom: 15px; border-bottom: 1px solid var(--bor); padding-bottom: 10px; }
+    .player-tabs button { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid var(--bor); color: var(--mu); padding: 8px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.85rem; transition: 0.2s; }
+    .player-tabs button.active { background: var(--ac); color: #000; border-color: var(--ac); }
 
     .lb-tabs { display: flex; gap: 5px; margin-bottom: 15px; flex-wrap: wrap; }
     .lb-tabs button { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid var(--bor); color: var(--mu); padding: 8px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.8rem; transition: 0.2s; }
@@ -391,19 +190,8 @@
     .lb-item .name { flex: 1; margin-left: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; align-items: center; gap: 5px; }
     .lb-item .score { color: var(--ac); font-family: 'Montserrat', sans-serif; font-weight: 800; }
 
-    .lb-item.admin-row {
-        background: #000 !important;
-        border: 2px solid #ff0000 !important;
-        box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
-        color: #ff0000 !important;
-        margin-bottom: 10px;
-    }
-    .lb-item.admin-row .rank,
-    .lb-item.admin-row .name,
-    .lb-item.admin-row .score {
-        color: #ff0000 !important;
-        text-shadow: 0 0 5px rgba(255, 0, 0, 0.8);
-    }
+    .lb-item.admin-row { background: #000 !important; border: 2px solid #ff0000 !important; box-shadow: 0 0 10px rgba(255, 0, 0, 0.5); color: #ff0000 !important; margin-bottom: 10px; }
+    .lb-item.admin-row .rank, .lb-item.admin-row .name, .lb-item.admin-row .score { color: #ff0000 !important; text-shadow: 0 0 5px rgba(255, 0, 0, 0.8); }
 
     #nicknameScreen { position: fixed; inset: 0; background: var(--bg); z-index: 30000; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
     .nick-container { background: var(--pan); padding: 40px 30px; border-radius: 24px; border: 1px solid var(--bor); box-shadow: 0 20px 50px rgba(0,0,0,0.5); display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 400px; }
@@ -428,224 +216,72 @@
     #capturedCursor .anger-ring { position: absolute; inset: -10px; border: 3px solid #ef4444; border-radius: 50%; animation: angerPulse 0.5s infinite alternate; }
     @keyframes angerPulse { from { transform: scale(0.8); opacity: 1; } to { transform: scale(1.3); opacity: 0.3; } }
 
-    #soundContainer {
-      position: fixed;
-      top: 15px;
-      right: 15px;
-      z-index: 99999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-    }
-    #soundToggle {
-      background: var(--pan);
-      border: 1px solid var(--bor);
-      color: var(--tx);
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 10px rgba(0,0,0,0.5);
-      backdrop-filter: blur(5px);
-      transition: 0.2s;
-    }
-    #soundToggle:hover {
-      transform: scale(1.1);
-      background: var(--ac);
-      color: #000;
-    }
-    #volumeSlider {
-      -webkit-appearance: none;
-      width: 80px;
-      height: 6px;
-      background: rgba(255,255,255,0.2);
-      border-radius: 3px;
-      outline: none;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    #volumeSlider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      background: var(--ac);
-      border-radius: 50%;
-      cursor: pointer;
-      box-shadow: 0 0 5px var(--ac);
-    }
-    #volumeSlider::-moz-range-thumb {
-      width: 16px;
-      height: 16px;
-      background: var(--ac);
-      border-radius: 50%;
-      cursor: pointer;
-      border: none;
-      box-shadow: 0 0 5px var(--ac);
-    }
-    #volumeSlider:hover {
-      background: rgba(255,255,255,0.3);
-    }
+    #soundContainer { position: fixed; top: 15px; right: 15px; z-index: 99999; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    #soundToggle { background: var(--pan); border: 1px solid var(--bor); color: var(--tx); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 10px rgba(0,0,0,0.5); backdrop-filter: blur(5px); transition: 0.2s; }
+    #soundToggle:hover { transform: scale(1.1); background: var(--ac); color: #000; }
+    #volumeSlider { -webkit-appearance: none; width: 80px; height: 6px; background: rgba(255,255,255,0.2); border-radius: 3px; outline: none; cursor: pointer; transition: 0.2s; }
+    #volumeSlider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; background: var(--ac); border-radius: 50%; cursor: pointer; box-shadow: 0 0 5px var(--ac); }
+    #volumeSlider::-moz-range-thumb { width: 16px; height: 16px; background: var(--ac); border-radius: 50%; cursor: pointer; border: none; box-shadow: 0 0 5px var(--ac); }
+    #volumeSlider:hover { background: rgba(255,255,255,0.3); }
 
-    /* === НОВЫЕ СТИЛИ ДЛЯ ПРОФИЛЯ (ПОЛНЫЙ ЭКРАН) === */
-    .profile-modal-content {
-      background: var(--bg) !important;
-      border: 2px solid var(--ac);
-      border-radius: 20px;
-      box-shadow: 0 0 50px rgba(0,0,0,0.9);
-      transition: border-color 0.3s, box-shadow 0.3s;
-      width: 98vw !important;
-      height: 96vh !important;
-      max-width: none !important;
-      max-height: none !important;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
+    /* === ПРОФИЛЬ === */
+    .profile-modal-content { background: var(--bg) !important; border: 2px solid var(--ac); border-radius: 20px; box-shadow: 0 0 50px rgba(0,0,0,0.9); transition: border-color 0.3s, box-shadow 0.3s; width: 98vw !important; height: 96vh !important; max-width: none !important; max-height: none !important; display: flex; flex-direction: column; overflow: hidden; }
+    .profile-admin-frame { border: 4px solid #ff0000 !important; box-shadow: 0 0 50px rgba(255,0,0,0.6), inset 0 0 30px rgba(255,0,0,0.2) !important; animation: pulseAdmin 2s infinite alternate; }
+    @keyframes pulseAdmin { 0% { box-shadow: 0 0 20px rgba(255,0,0,0.4), inset 0 0 10px rgba(255,0,0,0.1); } 100% { box-shadow: 0 0 60px rgba(255,0,0,0.8), inset 0 0 40px rgba(255,0,0,0.4); } }
+    .profile-hacker-frame { border: 4px solid #00ff41 !important; box-shadow: 0 0 50px rgba(0,255,65,0.6), inset 0 0 30px rgba(0,255,65,0.2) !important; animation: pulseHacker 2s infinite alternate; }
+    @keyframes pulseHacker { 0% { box-shadow: 0 0 20px rgba(0,255,65,0.4), inset 0 0 10px rgba(0,255,65,0.1); } 100% { box-shadow: 0 0 60px rgba(0,255,65,0.8), inset 0 0 40px rgba(0,255,65,0.4); } }
 
-    /* Элитные обводки для ADMIN и HACKER */
-    .profile-admin-frame {
-      border: 4px solid #ff0000 !important;
-      box-shadow: 0 0 50px rgba(255,0,0,0.6), inset 0 0 30px rgba(255,0,0,0.2) !important;
-      animation: pulseAdmin 2s infinite alternate;
-    }
-    @keyframes pulseAdmin {
-      0% { box-shadow: 0 0 20px rgba(255,0,0,0.4), inset 0 0 10px rgba(255,0,0,0.1); }
-      100% { box-shadow: 0 0 60px rgba(255,0,0,0.8), inset 0 0 40px rgba(255,0,0,0.4); }
-    }
-    .profile-hacker-frame {
-      border: 4px solid #00ff41 !important;
-      box-shadow: 0 0 50px rgba(0,255,65,0.6), inset 0 0 30px rgba(0,255,65,0.2) !important;
-      animation: pulseHacker 2s infinite alternate;
-    }
-    @keyframes pulseHacker {
-      0% { box-shadow: 0 0 20px rgba(0,255,65,0.4), inset 0 0 10px rgba(0,255,65,0.1); }
-      100% { box-shadow: 0 0 60px rgba(0,255,65,0.8), inset 0 0 40px rgba(0,255,65,0.4); }
-    }
-
-    /* Сетка профиля */
-    .profile-stats-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; padding: 0 20px 20px;
-    }
-    .stat-card {
-      background: rgba(0,0,0,0.3); padding: 15px; border-radius: 12px; border: 1px solid var(--bor); display: flex; flex-direction: column; justify-content: center;
-    }
+    .profile-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; padding: 0 20px 20px; }
+    .stat-card { background: rgba(0,0,0,0.3); padding: 15px; border-radius: 12px; border: 1px solid var(--bor); display: flex; flex-direction: column; justify-content: center; }
     .stat-card div:first-child { font-size: 0.85rem; color: var(--mu); margin-bottom: 5px; }
-    .stat-card div:last-child {
-      font-size: clamp(1rem, 2.5vw, 1.6rem); /* Адаптивный шрифт чтобы не багались цифры */
-      font-weight: 800;
-      color: var(--ac);
-      word-break: break-all;
-      line-height: 1.1;
-    }
+    .stat-card div:last-child { font-size: clamp(1rem, 2.5vw, 1.6rem); font-weight: 800; color: var(--ac); word-break: break-all; line-height: 1.1; }
 
-    /* Вкладки профиля */
-    .profile-tabs {
-      display: flex; gap: 10px; padding: 0 20px; margin-bottom: 20px; border-bottom: 1px solid var(--bor); padding-bottom: 10px;
-    }
-    .profile-tabs button {
-      flex: 1; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--bor); border-radius: 10px; color: var(--mu); font-weight: bold; cursor: pointer; transition: 0.2s; font-family: 'Montserrat', sans-serif;
-    }
-    .profile-tabs button.active {
-      background: var(--ac); color: #000; border-color: var(--ac);
-    }
-    .profile-tab-content {
-      display: none; padding: 0 20px 20px; flex: 1; overflow-y: auto;
-    }
-    .profile-tab-content.active {
-      display: block;
-    }
-    .profile-tab-content::-webkit-scrollbar { width: 6px; }
-    .profile-tab-content::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+    .profile-tabs { display: flex; gap: 10px; padding: 0 20px; margin-bottom: 20px; border-bottom: 1px solid var(--bor); padding-bottom: 10px; }
+    .profile-tabs button { flex: 1; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--bor); border-radius: 10px; color: var(--mu); font-weight: bold; cursor: pointer; transition: 0.2s; font-family: 'Montserrat', sans-serif; }
+    .profile-tabs button.active { background: var(--ac); color: #000; border-color: var(--ac); }
+    .profile-tab-content { display: none; padding: 0 20px 20px; flex: 1; overflow-y: auto; }
+    .profile-tab-content.active { display: block; }
 
-    /* Достижения */
-    .achievement-item {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px;
-      padding: 15px;
-      text-align: center;
-      opacity: 0.5;
-      transition: 0.3s;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .achievement-item.unlocked {
-      opacity: 1;
-      border-color: var(--ac);
-      background: rgba(16,185,129,0.1);
-      box-shadow: 0 0 10px rgba(16,185,129,0.2);
-    }
+    .achievement-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; text-align: center; opacity: 0.5; transition: 0.3s; display: flex; flex-direction: column; align-items: center; }
+    .achievement-item.unlocked { opacity: 1; border-color: var(--ac); background: rgba(16,185,129,0.1); box-shadow: 0 0 10px rgba(16,185,129,0.2); }
     .ach-icon { font-size: 2.5rem; margin-bottom: 10px; }
     .ach-name { font-weight: bold; font-size: 1rem; color: var(--tx); margin-bottom: 5px; }
     .ach-desc { font-size: 0.8rem; color: var(--mu); }
 
-    /* Префиксы */
-    .prefix-item {
-      padding: 8px 16px;
-      border: 2px solid #fff;
-      border-radius: 20px;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 0.95rem;
-      transition: 0.2s;
-      background: rgba(0,0,0,0.2);
-      display: flex; align-items: center; gap: 5px;
-    }
+    .prefix-item { padding: 8px 16px; border: 2px solid #fff; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.95rem; transition: 0.2s; background: rgba(0,0,0,0.2); display: flex; align-items: center; gap: 5px; }
     .prefix-item:hover { transform: scale(1.05); }
     .prefix-item.active { box-shadow: 0 0 15px currentColor; background: rgba(255,255,255,0.15); }
 
-    .matrix-digit-profile {
-      position: absolute;
-      top: -20px;
-      font-family: 'Courier New', monospace;
-      font-weight: bold;
-      font-size: 1.2rem;
-      animation: fall linear forwards;
-      pointer-events: none;
-      opacity: 0.6;
-    }
-    @keyframes fall {
-      to { transform: translateY(100vh); opacity: 0; }
-    }
+    .matrix-digit-profile { position: absolute; top: -20px; font-family: 'Courier New', monospace; font-weight: bold; font-size: 1.2rem; animation: fall linear forwards; pointer-events: none; opacity: 0.6; }
+    @keyframes fall { to { transform: translateY(100vh); opacity: 0; } }
 
-    .achievement-toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: rgba(16,185,129,0.9);
-      color: #fff;
-      padding: 15px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      z-index: 10000;
-      box-shadow: 0 0 20px rgba(0,0,0,0.5);
-      animation: slideIn 0.3s ease-out;
-    }
+    .achievement-toast { position: fixed; bottom: 20px; right: 20px; background: rgba(16,185,129,0.9); color: #fff; padding: 15px; border-radius: 10px; display: flex; align-items: center; gap: 10px; z-index: 10000; box-shadow: 0 0 20px rgba(0,0,0,0.5); animation: slideIn 0.3s ease-out; }
     @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
 
-    #feverBanner {
-      position: fixed;
-      top: 0; left: 0; width: 100%;
-      background: linear-gradient(90deg, #ff0000, #ff9900, #ff0000);
-      color: #fff;
-      text-align: center;
-      padding: 10px;
-      font-weight: bold;
-      font-size: 1.2rem;
-      z-index: 9999;
-      box-shadow: 0 5px 15px rgba(255,0,0,0.5);
-      animation: feverPulse 1s infinite alternate;
-    }
+    #feverBanner { position: fixed; top: 0; left: 0; width: 100%; background: linear-gradient(90deg, #ff0000, #ff9900, #ff0000); color: #fff; text-align: center; padding: 10px; font-weight: bold; font-size: 1.2rem; z-index: 9999; box-shadow: 0 5px 15px rgba(255,0,0,0.5); animation: feverPulse 1s infinite alternate; }
     @keyframes feverPulse { from { opacity: 0.8; } to { opacity: 1; } }
+
+    /* ФИКС: Стили для кнопок в админ-списке */
+    .admin-player-item {
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--bor);
+      border-radius: 8px;
+      margin-bottom: 5px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+    .admin-player-item:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: var(--ac);
+      transform: translateX(5px);
+    }
+    .admin-player-item .admin-nick { color: var(--tx); }
+    .admin-player-item .admin-id { color: var(--mu); font-size: 0.8rem; font-family: monospace; }
 
     @media (max-width: 800px) {
       .main-area { flex-direction: column; align-items: center; gap: 15px; }
@@ -746,14 +382,12 @@
     <div class="footer-credit">Created by <span>Hori_Zon</span></div>
   </div>
 
-  <!-- НОВЫЙ ПРОФИЛЬ (С ВКЛАДКАМИ) -->
+  <!-- ПРОФИЛЬ -->
   <div class="modal-overlay" id="profileModal">
     <div class="modal profile-modal-content" id="profileModalContent">
       <div id="matrix-bg-profile" style="position: absolute; top:0; left:0; width:100%; height:100%; overflow:hidden; pointer-events:none; z-index:0;"></div>
-      
       <button class="modal-close" id="closeProfileBtn" style="position: absolute; top: 15px; right: 15px; z-index: 10; font-size: 2rem;">✕</button>
 
-      <!-- Шапка профиля -->
       <div class="profile-header" style="position: relative; z-index: 1; display: flex; align-items: center; gap: 30px; padding: 30px 40px 10px;">
         <div class="avatar-container" style="position: relative;">
           <img id="profileAvatarImg" src="" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--ac); display: none;">
@@ -771,14 +405,12 @@
         </div>
       </div>
 
-      <!-- Вкладки -->
       <div class="profile-tabs" style="position: relative; z-index: 1;">
         <button class="active" data-ptab="stats">📊 Статистика</button>
         <button data-ptab="prefixes">👑 Префиксы</button>
         <button data-ptab="achievements">🏆 Достижения</button>
       </div>
 
-      <!-- Контент вкладок -->
       <div class="profile-tab-content active" id="ptab-stats" style="position: relative; z-index: 1;">
         <div class="profile-stats-grid">
           <div class="stat-card"><div>Всего заработано</div><div id="profTotalScore">0</div></div>
@@ -798,6 +430,56 @@
 
       <div class="profile-tab-content" id="ptab-achievements" style="position: relative; z-index: 1;">
         <div id="achievementsList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- МОДАЛКА ИГРОКА -->
+  <div class="modal-overlay" id="playerStatsModal">
+    <div class="modal profile-modal-content" id="playerProfileModalContent" style="position:relative;">
+      <div id="matrix-bg-player-profile" style="position: absolute; top:0; left:0; width:100%; height:100%; overflow:hidden; pointer-events:none; z-index:0;"></div>
+      <button class="modal-close" id="closePlayerStatsBtn" style="position: absolute; top: 15px; right: 15px; z-index: 10; font-size: 2rem;">✕</button>
+
+      <div class="profile-header" style="position: relative; z-index: 1; display: flex; align-items: center; gap: 30px; padding: 30px 40px 10px;">
+        <div class="avatar-container" style="position: relative;">
+          <img id="statAvatarImg" src="" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--ac); display: none;">
+          <div id="statAvatarPlaceholder" style="width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 4px solid var(--ac);">🦦</div>
+        </div>
+        <div class="profile-info" style="flex: 1;">
+          <h2 style="margin: 0; font-size: clamp(2rem, 4vw, 3rem); color: var(--tx); font-family: 'Montserrat', sans-serif; text-shadow: 0 0 10px rgba(255,255,255,0.2);" id="statNick">Никнейм</h2>
+          <p style="color: var(--mu); margin: 5px 0; font-size: 1.1rem;">ID: <span id="statId" style="font-family: monospace;">-</span></p>
+          <div style="display: flex; gap: 15px; align-items: center; margin-top: 10px;">
+            <div id="statPrefixDisplay" style="display: inline-block; padding: 8px 20px; border-radius: 30px; border: 2px solid #aaa; font-weight: bold; font-size: 1.2rem; font-family: 'Montserrat', sans-serif; box-shadow: 0 0 10px currentColor;">Префикс</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-tabs" style="position: relative; z-index: 1;">
+        <button class="active" data-ptab="stats">📊 Статистика</button>
+        <button data-ptab="prefixes">👑 Префиксы</button>
+        <button data-ptab="achievements">🏆 Достижения</button>
+      </div>
+
+      <div class="profile-tab-content active" id="ptab-stat-stats" style="position: relative; z-index: 1;">
+        <div class="profile-stats-grid">
+          <div class="stat-card"><div>Всего заработано</div><div id="statScore">0</div></div>
+          <div class="stat-card"><div>Время в игре</div><div id="statTime">0м</div></div>
+          <div class="stat-card"><div>Лучший CPS</div><div id="statKps">0</div></div>
+          <div class="stat-card"><div>Вознесений</div><div id="statAsc">0</div></div>
+          <div class="stat-card"><div>Монеты</div><div id="statCoins" style="color: #ffd700;">0</div></div>
+          <div class="stat-card"><div>Кликов</div><div id="statClicks">0</div></div>
+          <div class="stat-card"><div>За клик</div><div id="statPerClick">1</div></div>
+          <div class="stat-card"><div>В секунду</div><div id="statPerSec">0</div></div>
+        </div>
+      </div>
+
+      <div class="profile-tab-content" id="ptab-stat-prefixes" style="position: relative; z-index: 1;">
+        <div id="statPrefixList" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;"></div>
+      </div>
+
+      <div class="profile-tab-content" id="ptab-stat-achievements" style="position: relative; z-index: 1;">
+        <div id="statAchievementsList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;"></div>
       </div>
 
     </div>
@@ -836,59 +518,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА ИГРОКА (ДЛЯ ПРОСМОТРА ЧУЖИХ ПРОФИЛЕЙ) -->
-  <div class="modal-overlay" id="playerStatsModal">
-    <div class="modal profile-modal-content" id="playerProfileModalContent" style="position:relative;">
-      <div id="matrix-bg-player-profile" style="position: absolute; top:0; left:0; width:100%; height:100%; overflow:hidden; pointer-events:none; z-index:0;"></div>
-      <button class="modal-close" id="closePlayerStatsBtn" style="position: absolute; top: 15px; right: 15px; z-index: 10; font-size: 2rem;">✕</button>
-
-      <!-- Шапка чужого профиля -->
-      <div class="profile-header" style="position: relative; z-index: 1; display: flex; align-items: center; gap: 30px; padding: 30px 40px 10px;">
-        <div class="avatar-container" style="position: relative;">
-          <img id="statAvatarImg" src="" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--ac); display: none;">
-          <div id="statAvatarPlaceholder" style="width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 4px solid var(--ac);">🦦</div>
-        </div>
-        <div class="profile-info" style="flex: 1;">
-          <h2 style="margin: 0; font-size: clamp(2rem, 4vw, 3rem); color: var(--tx); font-family: 'Montserrat', sans-serif; text-shadow: 0 0 10px rgba(255,255,255,0.2);" id="statNick">Никнейм</h2>
-          <p style="color: var(--mu); margin: 5px 0; font-size: 1.1rem;">ID: <span id="statId" style="font-family: monospace;">-</span></p>
-          <div style="display: flex; gap: 15px; align-items: center; margin-top: 10px;">
-            <div id="statPrefixDisplay" style="display: inline-block; padding: 8px 20px; border-radius: 30px; border: 2px solid #aaa; font-weight: bold; font-size: 1.2rem; font-family: 'Montserrat', sans-serif; box-shadow: 0 0 10px currentColor;">Префикс</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Вкладки чужого профиля -->
-      <div class="profile-tabs" style="position: relative; z-index: 1;">
-        <button class="active" data-ptab="stats">📊 Статистика</button>
-        <button data-ptab="prefixes">👑 Префиксы</button>
-        <button data-ptab="achievements">🏆 Достижения</button>
-      </div>
-
-      <!-- Контент чужого профиля -->
-      <div class="profile-tab-content active" id="ptab-stat-stats" style="position: relative; z-index: 1;">
-        <div class="profile-stats-grid">
-          <div class="stat-card"><div>Всего заработано</div><div id="statScore">0</div></div>
-          <div class="stat-card"><div>Время в игре</div><div id="statTime">0м</div></div>
-          <div class="stat-card"><div>Лучший CPS</div><div id="statKps">0</div></div>
-          <div class="stat-card"><div>Вознесений</div><div id="statAsc">0</div></div>
-          <div class="stat-card"><div>Монеты</div><div id="statCoins" style="color: #ffd700;">0</div></div>
-          <div class="stat-card"><div>Кликов</div><div id="statClicks">0</div></div>
-          <div class="stat-card"><div>За клик</div><div id="statPerClick">1</div></div>
-          <div class="stat-card"><div>В секунду</div><div id="statPerSec">0</div></div>
-        </div>
-      </div>
-
-      <div class="profile-tab-content" id="ptab-stat-prefixes" style="position: relative; z-index: 1;">
-        <div id="statPrefixList" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;"></div>
-      </div>
-
-      <div class="profile-tab-content" id="ptab-stat-achievements" style="position: relative; z-index: 1;">
-        <div id="statAchievementsList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;"></div>
-      </div>
-
-    </div>
-  </div>
-
   <div class="modal-overlay" id="adminModal">
     <div class="modal" style="border-color: var(--dg);">
       <button class="modal-close" id="closeAdminBtn">✕</button>
@@ -896,8 +525,9 @@
       <p style="color: var(--mu); font-size: 0.85rem; margin-bottom: 15px;">Вводите ID или Ник игрока. Пустые поля при изменении не трогаются.</p>
 
       <input type="text" id="adminTarget" placeholder="ID или Ник" style="width: 100%; padding: 10px; background: rgba(0,0,0,0.3); border: 1px solid var(--dg); color: var(--tx); border-radius: 8px; margin-bottom: 10px; outline: none;">
+      
       <button id="openPlayerListBtn" style="width:100%; margin-bottom:10px; background:rgba(255,255,255,0.05); border:1px solid var(--bor); color:var(--tx); padding:8px; border-radius:6px; cursor:pointer;">📋 Список игроков</button>
-      <div id="adminPlayerList" style="display:none; max-height:150px; overflow-y:auto; background:rgba(0,0,0,0.3); border-radius:6px; margin-bottom:10px; padding:5px;"></div>
+      <div id="adminPlayerList" style="display:none; max-height:250px; overflow-y:auto; background:rgba(0,0,0,0.3); border-radius:8px; margin-bottom:15px; padding:8px;"></div>
 
       <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:15px;">
         <input type="text" id="admScore" placeholder="Бобры (значение)" style="padding: 8px; background: rgba(0,0,0,0.3); border: 1px solid var(--bor); color: var(--tx); border-radius: 6px; outline: none;">
@@ -1056,7 +686,6 @@
     let grabCenterX = 0, grabCenterY = 0, grabPhaseX = 0, grabPhaseY = 0;
     let currentShopTab = 'click';
 
-    // НОВЫЕ ПЕРЕМЕННЫЕ ДЛЯ ПРОФИЛЯ
     let currentAvatar = '';
     let currentPrefix = 'Нуб бобр';
     let currentPrefixId = 'nub';
@@ -1076,7 +705,6 @@
 
     let angerThreshold = 100;
 
-    // === СПИСОК ПРЕФИКСОВ (С ЦВЕТАМИ) ===
     const PREFIXES = [
         { id: 'nub', name: 'Нуб бобр', req: 0, color: '#aaa', frame: 'none', effect: 'none' },
         { id: 'p1', name: 'Малыш', req: 1000, color: '#8bc34a', frame: 'none', effect: 'none' },
@@ -1250,7 +878,6 @@
 
     const $ = id => document.getElementById(id);
 
-    // === ФУНКЦИИ СОХРАНЕНИЯ ===
     const save = () => {
       try {
         const themeClass = themes.find(t => document.body.classList.contains(t.id))?.id || 'th-dark';
@@ -1260,7 +887,6 @@
           cL: upClick.map(u => u.lvl), aL: upAuto.map(u => u.lvl),
           autoClickerLevel, autoClickerEnabled, angerThreshold,
           theme: themeClass, lastSave: Date.now(),
-          // НОВЫЕ ПОЛЯ
           currentAvatar, currentPrefix, currentPrefixId, userAchievements
         }));
       } catch(e) { console.warn('save error', e); }
@@ -1285,7 +911,6 @@
         bestKps = d.bestKps || 0;
         playTime = d.playTime || 0;
         ascensions = d.ascensions || 0;
-        // ФИКС: multiplier ВСЕГДА пересчитывается из ascensions (чит не работает)
         multiplier = 1 + (ascensions * 0.5);
         coins = d.coins || 0;
         autoClickerLevel = d.autoClickerLevel || 0;
@@ -1294,7 +919,6 @@
         if (d.theme && themes.find(t => t.id === d.theme)) document.body.className = d.theme;
         updateAutoClickerRate();
 
-        // НОВЫЕ ПОЛЯ
         currentAvatar = d.currentAvatar || '';
         currentPrefix = d.currentPrefix || 'Нуб бобр';
         currentPrefixId = d.currentPrefixId || 'nub';
@@ -1737,7 +1361,6 @@
       requestAnimationFrame(loop);
     }
 
-    // === ПРОФИЛЬ ===
     let currentTab = 'stats';
     document.querySelectorAll('#profileModal .profile-tabs button').forEach(b => {
       b.onclick = () => {
@@ -2240,6 +1863,7 @@
       };
     });
 
+    // ФИКС: Кнопки в списке игроков для админа
     function showPlayerStats(p) {
       $('playerStatsTitle').textContent = 'Профиль: ' + (p.nickname || '—');
       $('statId').textContent = p.id || '-';
@@ -2253,7 +1877,6 @@
       $('statPerClick').textContent = fmt(p.perClick || 1);
       $('statPerSec').textContent = fmt(p.perSec || 0);
 
-      // Аватарка чужого профиля
       const statAvatar = $('statAvatarImg');
       if (p.currentAvatar) {
         statAvatar.src = p.currentAvatar;
@@ -2264,14 +1887,12 @@
         $('statAvatarPlaceholder').style.display = 'flex';
       }
 
-      // Префикс чужого профиля
       const prefObj = PREFIXES.find(pr => pr.id === p.currentPrefixId) || PREFIXES[0];
       const statPrefDisplay = $('statPrefixDisplay');
       statPrefDisplay.textContent = prefObj.name;
       statPrefDisplay.style.color = prefObj.color;
       statPrefDisplay.style.borderColor = prefObj.color;
 
-      // Эффекты чужого профиля
       const statModal = $('playerProfileModalContent');
       statModal.className = 'modal profile-modal-content';
       if (prefObj.frame === 'red') {
@@ -2284,7 +1905,6 @@
         stopMatrixEffect();
       }
 
-      // Рендер списка префиксов чужого профиля
       const statPrefixList = $('statPrefixList');
       statPrefixList.innerHTML = '';
       PREFIXES.forEach(pref => {
@@ -2302,7 +1922,6 @@
         statPrefixList.appendChild(div);
       });
 
-      // Рендер ачивок чужого профиля
       const statAchList = $('statAchievementsList');
       statAchList.innerHTML = '';
       ACHIEVEMENTS.forEach(a => {
@@ -2319,7 +1938,6 @@
         statAchList.appendChild(div);
       });
 
-      // Переключение вкладок
       document.querySelectorAll('#playerStatsModal .profile-tabs button').forEach(b => {
         b.onclick = () => {
           document.querySelectorAll('#playerStatsModal .profile-tabs button').forEach(x => x.classList.remove('active'));
@@ -2368,12 +1986,13 @@
         });
     }
 
+    // ФИКС: Кнопки вместо строк в списке игроков
     $('openPlayerListBtn').onclick = async () => {
       if (!db) return;
       const listEl = $('adminPlayerList');
       if (listEl.style.display === 'block') { listEl.style.display = 'none'; return; }
       listEl.style.display = 'block';
-      listEl.innerHTML = '<p style="color:var(--mu); font-size:0.8rem;">Загрузка...</p>';
+      listEl.innerHTML = '<p style="color:var(--mu); font-size:0.8rem; text-align:center;">Загрузка...</p>';
       try {
         const snap = await get(ref(db, 'players'));
         const d = snap.val() || {};
@@ -2381,8 +2000,12 @@
         Object.values(d).forEach(p => {
           const div = document.createElement('div');
           div.className = 'admin-player-item';
-          div.innerHTML = `<span>${p.nickname}</span><span style="color:var(--mu)">${p.id}</span>`;
-          div.onclick = () => { $('adminTarget').value = p.nickname; listEl.style.display = 'none'; };
+          div.innerHTML = `<span class="admin-nick">${p.nickname}</span><span class="admin-id">${p.id}</span>`;
+          // Клик по игроку открывает его профиль
+          div.onclick = () => { 
+            showPlayerStats(p); 
+          };
+          // Правый клик или кнопка "выбрать" может устанавливать цель, но пока делаем клик = просмотр
           listEl.appendChild(div);
         });
       } catch(e) { listEl.innerHTML = '<p style="color:var(--dg)">Ошибка</p>'; }
