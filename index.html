@@ -228,16 +228,27 @@
     #volumeSlider:hover { background: rgba(255,255,255,0.3); }
 
     /* === ПРОФИЛЬ (ПОЛНЫЙ ЭКРАН) === */
-    .profile-modal-content { background: var(--bg) !important; border: 2px solid var(--ac); border-radius: 20px; box-shadow: 0 0 50px rgba(0,0,0,0.9); transition: border-color 0.3s, box-shadow 0.3s; width: 98vw !important; height: 96vh !important; max-width: none !important; max-height: none !important; display: flex; flex-direction: column; overflow: hidden; }
+    .profile-modal-content { background: var(--bg) !important; border: 2px solid var(--ac); border-radius: 20px; box-shadow: 0 0 50px rgba(0,0,0,0.9); transition: border-color 0.3s, box-shadow 0.3s; width: 98vw !important; height: 96vh !important; max-width: none !important; max-height: none !important; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+    
+    /* Общие стили для кастомных рамок аватарок */
+    .avatar-container img, .avatar-container > div { border: 4px solid var(--ac); transition: border-color 0.3s, box-shadow 0.3s; }
+
+    /* Элитные обводки для ADMIN и HACKER */
     .profile-admin-frame { border: 4px solid #ff0000 !important; box-shadow: 0 0 50px rgba(255,0,0,0.6), inset 0 0 30px rgba(255,0,0,0.2) !important; animation: pulseAdmin 2s infinite alternate; }
     @keyframes pulseAdmin { 0% { box-shadow: 0 0 20px rgba(255,0,0,0.4), inset 0 0 10px rgba(255,0,0,0.1); } 100% { box-shadow: 0 0 60px rgba(255,0,0,0.8), inset 0 0 40px rgba(255,0,0,0.4); } }
     .profile-hacker-frame { border: 4px solid #00ff41 !important; box-shadow: 0 0 50px rgba(0,255,65,0.6), inset 0 0 30px rgba(0,255,65,0.2) !important; animation: pulseHacker 2s infinite alternate; }
     @keyframes pulseHacker { 0% { box-shadow: 0 0 20px rgba(0,255,65,0.4), inset 0 0 10px rgba(0,255,65,0.1); } 100% { box-shadow: 0 0 60px rgba(0,255,65,0.8), inset 0 0 40px rgba(0,255,65,0.4); } }
 
+    /* Вспышки для элитных префиксов */
+    .flash-red { animation: flashRed 0.5s ease-out; }
+    @keyframes flashRed { 0% { background-color: rgba(255,0,0,0.5); } 100% { background-color: transparent; } }
+    .flash-green { animation: flashGreen 0.5s ease-out; }
+    @keyframes flashGreen { 0% { background-color: rgba(0,255,65,0.5); } 100% { background-color: transparent; } }
+
     .profile-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; padding: 0 20px 20px; }
     .stat-card { background: rgba(0,0,0,0.3); padding: 15px; border-radius: 12px; border: 1px solid var(--bor); display: flex; flex-direction: column; justify-content: center; }
     .stat-card div:first-child { font-size: 0.85rem; color: var(--mu); margin-bottom: 5px; }
-    .stat-card div:last-child { font-size: clamp(1rem, 2.5vw, 1.6rem); font-weight: 800; color: var(--ac); word-break: break-all; line-height: 1.1; }
+    .stat-card div:last-child { font-size: clamp(1rem, 2.5vw, 1.6rem); font-weight: 800; word-break: break-all; line-height: 1.1; }
 
     .profile-tabs { display: flex; gap: 10px; padding: 0 20px; margin-bottom: 20px; border-bottom: 1px solid var(--bor); padding-bottom: 10px; }
     .profile-tabs button { flex: 1; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--bor); border-radius: 10px; color: var(--mu); font-weight: bold; cursor: pointer; transition: 0.2s; font-family: 'Montserrat', sans-serif; }
@@ -290,7 +301,7 @@
     .admin-player-item .eye-icon { font-size: 1.2rem; margin-left: 10px; opacity: 0.7; }
     .admin-player-item:hover .eye-icon { opacity: 1; }
 
-    #playerStatsModal { z-index: 25000 !important; }
+    #playerStatsModal { z-index: 30000 !important; }
 
     @media (max-width: 800px) {
       .main-area { flex-direction: column; align-items: center; gap: 15px; }
@@ -399,8 +410,8 @@
 
       <div class="profile-header" style="position: relative; z-index: 1; display: flex; align-items: center; gap: 30px; padding: 30px 40px 10px;">
         <div class="avatar-container" style="position: relative;">
-          <img id="profileAvatarImg" src="" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--ac); display: none;">
-          <div id="profileAvatarPlaceholder" style="width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 4px solid var(--ac);">🦫</div>
+          <img id="profileAvatarImg" src="" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; display: none;">
+          <div id="profileAvatarPlaceholder" style="width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🦫</div>
           <button id="uploadAvatarBtn" style="margin-top: 15px; padding: 8px 12px; font-size: 0.9rem; background: var(--ac); color: #000; border: none; border-radius: 8px; cursor: pointer; display: block; width: 100%; font-weight: bold; transition: 0.2s;">Сменить аватар</button>
           <input type="file" id="avatarInput" accept="image/*" style="display: none;">
         </div>
@@ -422,14 +433,14 @@
 
       <div class="profile-tab-content active" id="ptab-stats" style="position: relative; z-index: 1;">
         <div class="profile-stats-grid">
-          <div class="stat-card"><div>Всего заработано</div><div id="profTotalScore">0</div></div>
-          <div class="stat-card"><div>Время в игре</div><div id="profTime">0м</div></div>
-          <div class="stat-card"><div>Лучший CPS</div><div id="profBestKps">0</div></div>
-          <div class="stat-card"><div>Вознесений</div><div id="profAscensions">0</div></div>
+          <div class="stat-card"><div>Всего заработано</div><div id="profTotalScore" style="color: #10b981;">0</div></div>
+          <div class="stat-card"><div>Время в игре</div><div id="profTime" style="color: #f8fafc;">0м</div></div>
+          <div class="stat-card"><div>Лучший CPS</div><div id="profBestKps" style="color: #f59e0b;">0</div></div>
+          <div class="stat-card"><div>Вознесений</div><div id="profAscensions" style="color: #8b5cf6;">0</div></div>
           <div class="stat-card"><div>Монеты</div><div id="profCoins" style="color: #ffd700;">0</div></div>
-          <div class="stat-card"><div>Кликов</div><div id="profClicks">0</div></div>
-          <div class="stat-card"><div>За клик</div><div id="profPerClick">1</div></div>
-          <div class="stat-card"><div>В секунду</div><div id="profPerSec">0</div></div>
+          <div class="stat-card"><div>Кликов</div><div id="profClicks" style="color: #0ea5e9;">0</div></div>
+          <div class="stat-card"><div>За клик</div><div id="profPerClick" style="color: #10b981;">1</div></div>
+          <div class="stat-card"><div>В секунду</div><div id="profPerSec" style="color: #10b981;">0</div></div>
         </div>
       </div>
 
@@ -452,8 +463,8 @@
 
       <div class="profile-header" style="position: relative; z-index: 1; display: flex; align-items: center; gap: 30px; padding: 30px 40px 10px;">
         <div class="avatar-container" style="position: relative;">
-          <img id="statAvatarImg" src="" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--ac); display: none;">
-          <div id="statAvatarPlaceholder" style="width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 4px solid var(--ac);">🦦</div>
+          <img id="statAvatarImg" src="" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; display: none;">
+          <div id="statAvatarPlaceholder" style="width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🦦</div>
         </div>
         <div class="profile-info" style="flex: 1;">
           <h2 style="margin: 0; font-size: clamp(2rem, 4vw, 3rem); color: var(--tx); font-family: 'Montserrat', sans-serif; text-shadow: 0 0 10px rgba(255,255,255,0.2);" id="statNick">Никнейм</h2>
@@ -472,14 +483,14 @@
 
       <div class="profile-tab-content active" id="ptab-stat-stats" style="position: relative; z-index: 1;">
         <div class="profile-stats-grid">
-          <div class="stat-card"><div>Всего заработано</div><div id="statScore">0</div></div>
-          <div class="stat-card"><div>Время в игре</div><div id="statTime">0м</div></div>
-          <div class="stat-card"><div>Лучший CPS</div><div id="statKps">0</div></div>
-          <div class="stat-card"><div>Вознесений</div><div id="statAsc">0</div></div>
+          <div class="stat-card"><div>Всего заработано</div><div id="statScore" style="color: #10b981;">0</div></div>
+          <div class="stat-card"><div>Время в игре</div><div id="statTime" style="color: #f8fafc;">0м</div></div>
+          <div class="stat-card"><div>Лучший CPS</div><div id="statKps" style="color: #f59e0b;">0</div></div>
+          <div class="stat-card"><div>Вознесений</div><div id="statAsc" style="color: #8b5cf6;">0</div></div>
           <div class="stat-card"><div>Монеты</div><div id="statCoins" style="color: #ffd700;">0</div></div>
-          <div class="stat-card"><div>Кликов</div><div id="statClicks">0</div></div>
-          <div class="stat-card"><div>За клик</div><div id="statPerClick">1</div></div>
-          <div class="stat-card"><div>В секунду</div><div id="statPerSec">0</div></div>
+          <div class="stat-card"><div>Кликов</div><div id="statClicks" style="color: #0ea5e9;">0</div></div>
+          <div class="stat-card"><div>За клик</div><div id="statPerClick" style="color: #10b981;">1</div></div>
+          <div class="stat-card"><div>В секунду</div><div id="statPerSec" style="color: #10b981;">0</div></div>
         </div>
       </div>
 
@@ -535,7 +546,6 @@
 
       <input type="text" id="adminTarget" placeholder="ID или Ник" style="width: 100%; padding: 10px; background: rgba(0,0,0,0.3); border: 1px solid var(--dg); color: var(--tx); border-radius: 8px; margin-bottom: 10px; outline: none;">
       
-      <!-- Кнопка для поиска по ID -->
       <button id="adminSearchByIdBtn" style="width:100%; margin-bottom:10px; background:rgba(16,185,129,0.1); border:1px solid var(--ac); color:var(--ac); padding:10px; border-radius:6px; cursor:pointer; font-weight:bold;">🔍 Найти по ID</button>
 
       <button id="openPlayerListBtn" style="width:100%; margin-bottom:10px; background:rgba(255,255,255,0.05); border:1px solid var(--bor); color:var(--tx); padding:8px; border-radius:6px; cursor:pointer;">📋 Список игроков</button>
@@ -680,7 +690,6 @@
     const ADMIN_ID = 'USR-WD6K0C';
     const FOREST_ID = 'USR-SSH670';
     
-    // Убрана проверка на латиницу. Разрешены любые символы
     let nickname = localStorage.getItem('beaver_nick') || '';
     let userId = localStorage.getItem('beaver_id') || '';
     let isAdmin = (userId === ADMIN_ID);
@@ -1407,8 +1416,14 @@
       prefDisplay.style.color = prefObj.color;
       prefDisplay.style.borderColor = prefObj.color;
 
+      // Рамка и эффект для профиля
       const modalContent = $('profileModalContent');
       modalContent.className = 'modal profile-modal-content';
+      modalContent.style.setProperty('--avatar-border', prefObj.color); // Устанавливаем цвет для рамки аватарки
+
+      // Убираем старые классы рамок
+      modalContent.classList.remove('profile-admin-frame', 'profile-hacker-frame');
+      
       if (prefObj.frame === 'red') {
         modalContent.classList.add('profile-admin-frame');
         startMatrixEffect('matrix-bg-profile', true);
@@ -1416,6 +1431,9 @@
         modalContent.classList.add('profile-hacker-frame');
         startMatrixEffect('matrix-bg-profile', false);
       } else {
+        // Индивидуальный цвет рамки для обычных префиксов
+        modalContent.style.borderColor = prefObj.color;
+        modalContent.style.boxShadow = `0 0 30px ${prefObj.color}40, inset 0 0 20px ${prefObj.color}20`;
         stopMatrixEffect();
       }
 
@@ -1494,12 +1512,15 @@
     }
 
     let profileMatrixInterval = null;
+    let flashTimeout = null;
+
     function startMatrixEffect(containerId, red) {
       stopMatrixEffect();
       const container = $(containerId);
       if (!container) return;
       container.innerHTML = '';
       const chars = red ? ['1', '0'] : ['ア','イ','ウ','エ','オ','カ','キ','ク','ケ','コ','サ','シ','ス','セ','ソ'];
+      
       profileMatrixInterval = setInterval(() => {
         if (!document.getElementById('profileModal').classList.contains('active') && !document.getElementById('playerStatsModal').classList.contains('active')) {
           stopMatrixEffect();
@@ -1515,9 +1536,20 @@
         container.appendChild(el);
         setTimeout(() => el.remove(), 5000);
       }, 100);
+
+      // Эффект вспышки раз в 8 секунд
+      flashTimeout = setInterval(() => {
+        const modal = red ? $('profileModalContent') : $('playerProfileModalContent');
+        if (modal && modal.classList.contains('active')) {
+          modal.classList.add(red ? 'flash-red' : 'flash-green');
+          setTimeout(() => modal.classList.remove(red ? 'flash-red' : 'flash-green'), 500);
+        }
+      }, 8000);
     }
+
     function stopMatrixEffect() {
       if (profileMatrixInterval) { clearInterval(profileMatrixInterval); profileMatrixInterval = null; }
+      if (flashTimeout) { clearInterval(flashTimeout); flashTimeout = null; }
       const c1 = $('matrix-bg-profile'); if (c1) c1.innerHTML = '';
       const c2 = $('matrix-bg-player-profile'); if (c2) c2.innerHTML = '';
     }
@@ -1559,10 +1591,12 @@
       updateProfileUI();
       renderPrefixList();
       $('profileModal').classList.add('active');
+      $('soundContainer').style.opacity = '0'; // Скрываем звук
     };
     $('closeProfileBtn').onclick = () => {
       $('profileModal').classList.remove('active');
       stopMatrixEffect();
+      $('soundContainer').style.opacity = '1'; // Показываем звук
     };
 
     $('uploadAvatarBtn').onclick = () => {
@@ -1837,7 +1871,7 @@
           adminEl.className = 'lb-item admin-row';
           let displayVal = (k === 'playTime') ? fmtT(adminValue) : fmt(adminValue);
           adminEl.innerHTML = `<span class="rank">👑</span><span class="name">${adminNick} <span style="font-size:0.7rem;">(${ADMIN_ID})</span></span><span class="score">${displayVal}</span>`;
-          adminEl.onclick = () => { $('leaderboardModal').classList.remove('active'); showPlayerStats(adminData); };
+          adminEl.onclick = (e) => { e.stopPropagation(); $('leaderboardModal').classList.remove('active'); showPlayerStats(adminData); };
           $('leaderboardList').appendChild(adminEl);
         }
 
@@ -1852,7 +1886,7 @@
           let prefixHtml = p.currentPrefix ? `<span style="color:${PREFIXES.find(pr=>pr.id===p.currentPrefixId)?.color || '#fff'};font-weight:bold;margin-right:5px;">[${p.currentPrefix}]</span>` : '';
 
           div.innerHTML = `<span class="rank">#${i+1}</span><span class="name">${avatarHtml} ${deviceIcon} ${prefixHtml} ${p.nickname} <span style="font-size:0.7rem;color:#888">(${p.id || ''})</span></span><span class="score">${v}</span>`;
-          div.onclick = () => { $('leaderboardModal').classList.remove('active'); showPlayerStats(p); };
+          div.onclick = (e) => { e.stopPropagation(); $('leaderboardModal').classList.remove('active'); showPlayerStats(p); };
           $('leaderboardList').appendChild(div);
         });
         if (arr.length === 0) $('leaderboardList').innerHTML += '<p style="color:var(--mu)">Пока пусто</p>';
@@ -1902,6 +1936,9 @@
 
       const statModal = $('playerProfileModalContent');
       statModal.className = 'modal profile-modal-content';
+      statModal.style.borderColor = prefObj.color;
+      statModal.style.boxShadow = `0 0 30px ${prefObj.color}40, inset 0 0 20px ${prefObj.color}20`;
+
       if (prefObj.frame === 'red') {
         statModal.classList.add('profile-admin-frame');
         startMatrixEffect('matrix-bg-player-profile', true);
@@ -1955,10 +1992,12 @@
       });
 
       $('playerStatsModal').classList.add('active');
+      $('soundContainer').style.opacity = '0'; // Скрываем звук
     }
     $('closePlayerStatsBtn').onclick = () => {
       $('playerStatsModal').classList.remove('active');
       stopMatrixEffect();
+      $('soundContainer').style.opacity = '1'; // Показываем звук
     };
 
     $('openAdminBtn').onclick = () => $('adminModal').classList.add('active');
@@ -1993,7 +2032,6 @@
         });
     }
 
-    // ФИКС: Кнопки в списке игроков для админа
     $('openPlayerListBtn').onclick = async () => {
       if (!db) return;
       const listEl = $('adminPlayerList');
@@ -2009,7 +2047,6 @@
           div.className = 'admin-player-item';
           div.innerHTML = `<span class="admin-nick">${p.nickname}</span><span class="admin-id">${p.id}</span><span class="eye-icon">👁️</span>`;
           div.onclick = () => { 
-            // Закрываем админку и открываем профиль
             $('adminModal').classList.remove('active');
             showPlayerStats(p); 
           };
@@ -2018,7 +2055,6 @@
       } catch(e) { listEl.innerHTML = '<p style="color:var(--dg)">Ошибка</p>'; }
     };
 
-    // ФИКС: Поиск по ID
     $('adminSearchByIdBtn').onclick = async () => {
       const id = $('adminTarget').value.trim();
       if (!id) return alert('Введите ID игрока');
@@ -2317,6 +2353,7 @@
       if (e.key === 'Escape') {
         document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
         stopMatrixEffect();
+        $('soundContainer').style.opacity = '1';
       }
     });
   </script>
