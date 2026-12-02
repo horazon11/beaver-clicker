@@ -547,6 +547,32 @@
 
       <button id="adminFeverBtn" style="width:100%; padding:12px; background:rgba(255,0,0,0.2); border:1px solid #ff0000; color:#ff0000; border-radius:10px; font-weight:700; cursor:pointer; margin-top:10px;">🔥 БОБРОВАЯ ЛИХОРАДКА (x10 на 60с)</button>
 
+      <!-- НОВЫЙ БЛОК: Выдача тем -->
+      <div style="margin-top:20px; border-top:1px solid var(--bor); padding-top:15px;">
+        <h4 style="color:var(--dg); text-align:center; margin-bottom:10px; font-size:1rem;">⚡ Управление VIP-темами</h4>
+        <div style="display:flex; gap:5px; margin-bottom:10px;">
+          <select id="admThemeType" style="flex:1; padding:8px; background:rgba(0,0,0,0.3); border:1px solid var(--dg); color:var(--tx); border-radius:6px; outline:none;">
+            <option value="th-admin">ADMIN (Красная)</option>
+            <option value="th-hacker">HACKER (Зелёная)</option>
+          </select>
+          <input type="number" id="admThemeAmount" placeholder="Кол-во" min="1" value="1" style="width:70px; padding:8px; background:rgba(0,0,0,0.3); border:1px solid var(--dg); color:var(--tx); border-radius:6px; outline:none;">
+          <select id="admThemeUnit" style="flex:1; padding:8px; background:rgba(0,0,0,0.3); border:1px solid var(--dg); color:var(--tx); border-radius:6px; outline:none;">
+            <option value="sec">Секунды</option>
+            <option value="min">Минуты</option>
+            <option value="hour">Часы</option>
+            <option value="day">Дни</option>
+            <option value="week">Недели</option>
+            <option value="month">Месяцы</option>
+            <option value="year">Года (макс 3)</option>
+            <option value="forever">Навсегда</option>
+          </select>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:10px;">
+          <button id="admGiveThemeBtn" style="background:#10b981; color:#fff; border:none; padding:10px; border-radius:8px; font-weight:800; cursor:pointer;">ВЫДАТЬ ТЕМУ</button>
+          <button id="admTakeThemeBtn" style="background:#ef4444; color:#fff; border:none; padding:10px; border-radius:8px; font-weight:800; cursor:pointer;">ЗАБРАТЬ ТЕМУ</button>
+        </div>
+      </div>
+
       <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:20px; padding-top:20px; border-top:1px solid var(--bor);">
         <input type="text" id="admBanReason" placeholder="Причина бана" style="grid-column:1/-1; padding:8px; background:rgba(0,0,0,0.3); border:1px solid var(--dg); color:var(--tx); border-radius:6px; outline:none;">
         
@@ -712,6 +738,10 @@
     let lastRealClickTime = 0;
 
     let angerThreshold = 100;
+    
+    // Переменные для кастомных тем
+    let customTheme = '';
+    let customThemeExpire = 0;
 
     const PREFIXES = [
         { id: 'nub', name: 'Нуб бобр', req: 0, color: '#aaa', frame: 'none', effect: 'none' },
@@ -895,7 +925,8 @@
           cL: upClick.map(u => u.lvl), aL: upAuto.map(u => u.lvl),
           autoClickerLevel, autoClickerEnabled, angerThreshold,
           theme: themeClass, lastSave: Date.now(),
-          currentAvatar, currentPrefix, currentPrefixId, userAchievements
+          currentAvatar, currentPrefix, currentPrefixId, userAchievements,
+          customTheme, customThemeExpire
         }));
       } catch(e) { console.warn('save error', e); }
     };
@@ -926,6 +957,9 @@
         angerThreshold = d.angerThreshold || 100;
         if (d.theme && themes.find(t => t.id === d.theme)) document.body.className = d.theme;
         updateAutoClickerRate();
+        
+        customTheme = d.customTheme || '';
+        customThemeExpire = d.customThemeExpire || 0;
 
         currentAvatar = d.currentAvatar || '';
         currentPrefix = d.currentPrefix || 'Нуб бобр';
@@ -954,6 +988,8 @@
       currentPrefix = 'Нуб бобр';
       currentPrefixId = 'nub';
       userAchievements = [];
+      customTheme = '';
+      customThemeExpire = 0;
       try {
         localStorage.removeItem('beaver_save_v8');
         localStorage.removeItem('beaver_last_admin_edit');
@@ -994,6 +1030,9 @@
         if (d.currentPrefixId) currentPrefixId = d.currentPrefixId;
         if (d.currentAvatar) currentAvatar = d.currentAvatar;
         if (d.achievements) userAchievements = d.achievements;
+        
+        if (d.customTheme !== undefined) customTheme = d.customTheme || '';
+        if (d.customThemeExpire !== undefined) customThemeExpire = d.customThemeExpire || 0;
 
         if (d.lastAdminEdit && d.lastAdminEdit > lastAdminEdit) {
           score = d.totalScoreEarned || 0;
@@ -1246,7 +1285,8 @@
             deviceInfo: deviceInfo,
             lastSeen: Date.now(),
             currentAvatar, currentPrefix, currentPrefixId,
-            achievements: userAchievements
+            achievements: userAchievements,
+            customTheme, customThemeExpire
           });
           console.log('Новый игрок создан в базе:', nickname);
           return;
@@ -1279,7 +1319,8 @@
           deviceInfo: deviceInfo,
           lastSeen: Date.now(),
           currentAvatar, currentPrefix, currentPrefixId,
-          achievements: userAchievements
+          achievements: userAchievements,
+          customTheme, customThemeExpire
         };
         if (!d.nickname) upd.nickname = nickname;
 
@@ -1329,7 +1370,44 @@
       });
     }
 
+    // === ЛОГИКА КАСТОМНЫХ ТЕМ ===
+    let isCustomThemeActive = false;
+    
+    function checkCustomTheme() {
+      if (!customTheme) {
+        if (isCustomThemeActive) {
+          document.body.className = 'th-dark'; // Сброс на дефолт
+          isCustomThemeActive = false;
+          stopAllThemeIntervals();
+          if (currentShopTab === 'click') renderThemes();
+        }
+        return;
+      }
+      
+      if (customThemeExpire > 0 && Date.now() > customThemeExpire) {
+        customTheme = '';
+        customThemeExpire = 0;
+        isCustomThemeActive = false;
+        document.body.className = 'th-dark'; // Сброс
+        stopAllThemeIntervals();
+        save();
+        syncCloud();
+        return;
+      }
+      
+      if (document.body.className !== customTheme) {
+        document.body.className = customTheme;
+        isCustomThemeActive = true;
+        stopAllThemeIntervals();
+        if (customTheme === 'th-admin') startMatrix();
+        if (customTheme === 'th-hacker') startHackerMatrix();
+        if (customTheme === 'th-forest') startForest();
+      }
+    }
+
     let lastT = performance.now(), lastUi = 0, lastKps = 0, lastSync = 0, autoAcc = 0;
+    let themeCheckTimer = 0;
+    
     function loop(now) {
       try {
         let dt = (now - lastT) / 1000;
@@ -1352,6 +1430,13 @@
           }
         }
         updateGrab(now);
+        
+        // Обновление таймеров
+        if (now - themeCheckTimer > 1000) { // Проверка кастомной темы раз в секунду
+            themeCheckTimer = now;
+            checkCustomTheme();
+        }
+
         if (now - lastKps > 100) {
           lastKps = now;
           while (clickTimestamps.length && now - clickTimestamps[0] > 1000) clickTimestamps.shift();
@@ -1684,7 +1769,9 @@
           (t.type === 'asc50' && ascensions >= 50) ||
           (t.type === 'asc75' && ascensions >= 75) ||
           (t.type === 'asc100' && ascensions >= 100) ||
-          (t.type === 'admin') || (t.type === 'hacker') || (t.type === 'forest');
+          (t.type === 'admin' && (isAdmin || customTheme === 'th-admin')) || 
+          (t.type === 'hacker' && (isAdmin || customTheme === 'th-hacker')) || 
+          (t.type === 'forest');
         const isCurrent = current === t.id;
         const btn = document.createElement('button');
         let btnStyle = 'width:100%; padding:10px 14px; border-radius:10px; font-weight:700; cursor:pointer; display:flex; justify-content:space-between; align-items:center; ';
@@ -2025,6 +2112,20 @@
         } catch(e) { alert('Ошибка: ' + e.message); }
     };
 
+    // Глобальный таймер Лихорадки
+    let feverTickInterval = null;
+    function startFeverTick(endTime) {
+        if (feverTickInterval) clearInterval(feverTickInterval);
+        feverTickInterval = setInterval(() => {
+            const left = Math.ceil((endTime - Date.now()) / 1000);
+            if (left > 0) {
+                $('feverTimer').textContent = left;
+            } else {
+                clearInterval(feverTickInterval);
+            }
+        }, 1000);
+    }
+
     if (db) {
         onValue(ref(db, 'global/fever'), (snap) => {
             const d = snap.val();
@@ -2034,11 +2135,13 @@
                 $('feverBanner').style.display = 'block';
                 $('feverTimer').textContent = Math.ceil((d.endTime - Date.now()) / 1000);
                 document.body.classList.add('fever-active');
+                startFeverTick(d.endTime);
             } else {
                 globalFeverActive = false;
                 globalFeverMultiplier = 1;
                 $('feverBanner').style.display = 'none';
                 document.body.classList.remove('fever-active');
+                if (feverTickInterval) clearInterval(feverTickInterval);
             }
         });
     }
@@ -2104,6 +2207,44 @@
         return null;
       } catch (e) { return null; }
     }
+
+    // Функции для выдачи тем
+    $('admGiveThemeBtn').onclick = async () => {
+        const p = await getTarget();
+        if (!p) return alert('Игрок не найден');
+        const theme = $('admThemeType').value;
+        const amount = Number($('admThemeAmount').value) || 1;
+        const unit = $('admThemeUnit').value;
+        
+        let durMs = 0;
+        if (unit === 'sec') durMs = amount * 1000;
+        else if (unit === 'min') durMs = amount * 60 * 1000;
+        else if (unit === 'hour') durMs = amount * 60 * 60 * 1000;
+        else if (unit === 'day') durMs = amount * 24 * 60 * 60 * 1000;
+        else if (unit === 'week') durMs = amount * 7 * 24 * 60 * 60 * 1000;
+        else if (unit === 'month') durMs = amount * 30 * 24 * 60 * 60 * 1000;
+        else if (unit === 'year') {
+            const y = Math.min(amount, 3);
+            durMs = y * 365 * 24 * 60 * 60 * 1000;
+        }
+        else if (unit === 'forever') durMs = 0;
+
+        const expires = durMs > 0 ? Date.now() + durMs : 0;
+        
+        try {
+            await update(ref(db, 'players/' + p.nickname), { customTheme: theme, customThemeExpire: expires });
+            alert('Тема ' + theme + ' выдана!');
+        } catch(e) { alert('Ошибка: ' + e.message); }
+    };
+
+    $('admTakeThemeBtn').onclick = async () => {
+        const p = await getTarget();
+        if (!p) return alert('Игрок не найден');
+        try {
+            await update(ref(db, 'players/' + p.nickname), { customTheme: '', customThemeExpire: 0 });
+            alert('Тема забрана!');
+        } catch(e) { alert('Ошибка: ' + e.message); }
+    };
 
     $('admEditBtn').onclick = async () => {
       const p = await getTarget();
