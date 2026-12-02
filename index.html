@@ -1031,8 +1031,12 @@
         if (d.currentAvatar) currentAvatar = d.currentAvatar;
         if (d.achievements) userAchievements = d.achievements;
         
-        if (d.customTheme !== undefined) customTheme = d.customTheme || '';
-        if (d.customThemeExpire !== undefined) customThemeExpire = d.customThemeExpire || 0;
+        // Синхронизация выданной темы
+        if (d.customTheme !== undefined) {
+            customTheme = d.customTheme || '';
+            customThemeExpire = d.customThemeExpire || 0;
+            checkCustomTheme();
+        }
 
         if (d.lastAdminEdit && d.lastAdminEdit > lastAdminEdit) {
           score = d.totalScoreEarned || 0;
@@ -1405,6 +1409,20 @@
       }
     }
 
+    // Глобальный таймер Лихорадки
+    let feverTickInterval = null;
+    function startFeverTick(endTime) {
+        if (feverTickInterval) clearInterval(feverTickInterval);
+        feverTickInterval = setInterval(() => {
+            const left = Math.ceil((endTime - Date.now()) / 1000);
+            if (left > 0) {
+                $('feverTimer').textContent = left;
+            } else {
+                clearInterval(feverTickInterval);
+            }
+        }, 1000);
+    }
+
     let lastT = performance.now(), lastUi = 0, lastKps = 0, lastSync = 0, autoAcc = 0;
     let themeCheckTimer = 0;
     
@@ -1432,7 +1450,7 @@
         updateGrab(now);
         
         // Обновление таймеров
-        if (now - themeCheckTimer > 1000) { // Проверка кастомной темы раз в секунду
+        if (now - themeCheckTimer > 1000) {
             themeCheckTimer = now;
             checkCustomTheme();
         }
@@ -1759,9 +1777,15 @@
       try { inv = JSON.parse(localStorage.getItem('beaver_inv') || '[]'); } catch(e) {}
       const current = Array.from(document.body.classList).find(c => themes.some(t => t.id === c)) || 'th-dark';
       themes.forEach(t => {
-        if (t.type === 'admin' && !isAdmin) return;
-        if (t.type === 'hacker' && !isAdmin) return;
-        if (t.type === 'forest' && !isForest) return;
+        // Показываем тему, если она базовая, куплена, достигнута или выдана админом
+        const isAdminTheme = t.type === 'admin' && (isAdmin || customTheme === 'th-admin');
+        const isHackerTheme = t.type === 'hacker' && (isAdmin || customTheme === 'th-hacker');
+        const isForestTheme = t.type === 'forest' && isForest;
+
+        if (t.type === 'admin' && !isAdminTheme) return;
+        if (t.type === 'hacker' && !isHackerTheme) return;
+        if (t.type === 'forest' && !isForestTheme) return;
+
         const owned = t.type === 'def' || inv.includes(t.id) ||
           (t.type === 'asc1' && ascensions >= 1) ||
           (t.type === 'asc10' && ascensions >= 10) ||
@@ -1769,9 +1793,8 @@
           (t.type === 'asc50' && ascensions >= 50) ||
           (t.type === 'asc75' && ascensions >= 75) ||
           (t.type === 'asc100' && ascensions >= 100) ||
-          (t.type === 'admin' && (isAdmin || customTheme === 'th-admin')) || 
-          (t.type === 'hacker' && (isAdmin || customTheme === 'th-hacker')) || 
-          (t.type === 'forest');
+          isAdminTheme || isHackerTheme || isForestTheme;
+
         const isCurrent = current === t.id;
         const btn = document.createElement('button');
         let btnStyle = 'width:100%; padding:10px 14px; border-radius:10px; font-weight:700; cursor:pointer; display:flex; justify-content:space-between; align-items:center; ';
