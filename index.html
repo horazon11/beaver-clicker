@@ -7,7 +7,6 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Nunito:wght@400;700;900&display=swap');
 
-    /* Скрываем скроллбары везде */
     ::-webkit-scrollbar { width: 0px; height: 0px; background: transparent; }
     * { scrollbar-width: none; -ms-overflow-style: none; }
 
@@ -287,15 +286,15 @@
       #volumeSlider { width: 60px; }
       
       /* Фиксы профиля для телефона */
-      .profile-modal-content { width: 100vw !important; height: 100vh !important; border-radius: 0; border: none !important; padding: 0 !important; }
-      .profile-header { flex-direction: column; align-items: center; text-align: center; padding: 20px 15px 10px !important; gap: 15px !important; }
+      .profile-modal-content { width: 95vw !important; height: 90vh !important; border-radius: 20px; border: 2px solid var(--ac) !important; padding: 0 !important; margin: 10px !important; }
+      .profile-header { flex-direction: column; align-items: center; text-align: center; padding: 15px 10px 10px !important; gap: 10px !important; }
       .avatar-container { display: flex; flex-direction: column; align-items: center; }
-      .avatar-container img, #profileAvatarPlaceholder { width: 90px !important; height: 90px !important; font-size: 2.5rem !important; }
+      .avatar-container img, #profileAvatarPlaceholder { width: 80px !important; height: 80px !important; font-size: 2rem !important; }
       #uploadAvatarBtn { margin-top: 5px !important; padding: 6px 10px !important; font-size: 0.8rem !important; }
       .profile-info { width: 100%; }
-      #profNick, #statNick { font-size: 1.8rem !important; }
-      .profile-info > div { flex-direction: column; gap: 10px !important; align-items: center !important; }
-      #editNickBtn { width: 100%; }
+      #profNick, #statNick { font-size: 1.6rem !important; }
+      .profile-info > div { flex-direction: column; gap: 8px !important; align-items: center !important; }
+      #editNickBtn { width: 100%; padding: 6px !important; }
       .profile-tabs { padding: 0 10px; gap: 5px; margin-bottom: 10px; }
       .profile-tabs button { padding: 8px 4px; font-size: 0.8rem; }
       .profile-tab-content { padding: 0 10px 20px; }
