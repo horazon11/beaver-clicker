@@ -265,7 +265,6 @@
     .copy-id { cursor: pointer; transition: color 0.2s; }
     .copy-id:hover { color: var(--ac) !important; text-decoration: underline; }
 
-    /* Эффект пульсации при лихорадке */
     body.fever-active { animation: bodyFever 2s infinite alternate; }
     @keyframes bodyFever { 0% { box-shadow: inset 0 0 50px rgba(255,0,0,0); } 100% { box-shadow: inset 0 0 100px rgba(255,0,0,0.3); } }
 
@@ -285,7 +284,6 @@
       #soundToggle { width: 35px; height: 35px; font-size: 16px; }
       #volumeSlider { width: 60px; }
       
-      /* Фиксы профиля для телефона */
       .profile-modal-content { width: 95vw !important; height: 90vh !important; border-radius: 20px; border: 2px solid var(--ac) !important; padding: 0 !important; margin: 10px !important; }
       .profile-header { flex-direction: column; align-items: center; text-align: center; padding: 15px 10px 10px !important; gap: 10px !important; }
       .avatar-container { display: flex; flex-direction: column; align-items: center; }
@@ -547,7 +545,6 @@
 
       <button id="adminFeverBtn" style="width:100%; padding:12px; background:rgba(255,0,0,0.2); border:1px solid #ff0000; color:#ff0000; border-radius:10px; font-weight:700; cursor:pointer; margin-top:10px;">🔥 БОБРОВАЯ ЛИХОРАДКА (x10 на 60с)</button>
 
-      <!-- НОВЫЙ БЛОК: Выдача тем -->
       <div style="margin-top:20px; border-top:1px solid var(--bor); padding-top:15px;">
         <h4 style="color:var(--dg); text-align:center; margin-bottom:10px; font-size:1rem;">⚡ Управление VIP-темами</h4>
         <div style="display:flex; gap:5px; margin-bottom:10px;">
@@ -611,7 +608,6 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getDatabase, ref, set, onValue, remove, get, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-    // ТВОЙ НОВЫЙ КОНФИГ ИЗ FIREBASE
     const firebaseConfig = {
       apiKey: "AIzaSyJY9LgfRiArjicT4_G-2eUHay9TS-iuBCw",
       authDomain: "beaver-clicker-2.firebaseapp.com",
@@ -739,9 +735,12 @@
 
     let angerThreshold = 100;
     
-    // Переменные для кастомных тем
+    // Переменные для кастомных тем + интервалы (ПЕРЕНЕСЕНЫ ВВЕРХ, чтобы не было ReferenceError)
     let customTheme = '';
     let customThemeExpire = 0;
+    let matrixInterval = null;
+    let hackerMatrixInterval = null;
+    let forestInterval = null;
 
     const PREFIXES = [
         { id: 'nub', name: 'Нуб бобр', req: 0, color: '#aaa', frame: 'none', effect: 'none' },
@@ -1376,7 +1375,7 @@
     function checkCustomTheme() {
       if (!customTheme) {
         if (isCustomThemeActive) {
-          document.body.className = 'th-dark'; // Сброс на дефолт
+          document.body.className = 'th-dark';
           isCustomThemeActive = false;
           stopAllThemeIntervals();
           if (currentShopTab === 'click') renderThemes();
@@ -1388,7 +1387,7 @@
         customTheme = '';
         customThemeExpire = 0;
         isCustomThemeActive = false;
-        document.body.className = 'th-dark'; // Сброс
+        document.body.className = 'th-dark';
         stopAllThemeIntervals();
         save();
         syncCloud();
@@ -1431,8 +1430,7 @@
         }
         updateGrab(now);
         
-        // Обновление таймеров
-        if (now - themeCheckTimer > 1000) { // Проверка кастомной темы раз в секунду
+        if (now - themeCheckTimer > 1000) {
             themeCheckTimer = now;
             checkCustomTheme();
         }
@@ -1758,6 +1756,39 @@
       let inv = [];
       try { inv = JSON.parse(localStorage.getItem('beaver_inv') || '[]'); } catch(e) {}
       const current = Array.from(document.body.classList).find(c => themes.some(t => t.id === c)) || 'th-dark';
+
+      // === ВЫДАННАЯ АДМИНОМ ТЕМА (появляется в списке) ===
+      if (customTheme && themes.some(t => t.id === customTheme)) {
+        const ct = themes.find(t => t.id === customTheme);
+        const isCur = document.body.classList.contains(customTheme);
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'padding:10px 14px;border-radius:10px;border:2px dashed #f59e0b;background:rgba(245,158,11,0.08);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;';
+        const left = document.createElement('div');
+        let expiryText = 'Навсегда';
+        if (customThemeExpire > 0) {
+          try { expiryText = 'До: ' + new Date(customThemeExpire).toLocaleString('ru-RU'); } catch(e) {}
+        }
+        left.innerHTML = `<div style="font-weight:800;color:#f59e0b;">⭐ ${ct.n} <span style="font-size:0.7rem;background:#f59e0b;color:#000;padding:2px 6px;border-radius:6px;margin-left:5px;">ВЫДАНА</span></div>` +
+          `<div style="font-size:0.75rem;color:var(--mu);">${expiryText}</div>`;
+        wrap.appendChild(left);
+        const btn = document.createElement('button');
+        btn.textContent = isCur ? '✓ Активна' : 'Выбрать';
+        btn.style.cssText = `padding:8px 14px;border-radius:8px;font-weight:800;cursor:${isCur ? 'default' : 'pointer'};background:${isCur ? '#f59e0b' : 'rgba(245,158,11,0.2)'};color:${isCur ? '#000' : '#f59e0b'};border:1px solid #f59e0b;`;
+        if (!isCur) {
+          btn.onclick = () => {
+            document.body.className = customTheme;
+            stopAllThemeIntervals();
+            if (customTheme === 'th-admin') startMatrix();
+            if (customTheme === 'th-hacker') startHackerMatrix();
+            if (customTheme === 'th-forest') startForest();
+            save();
+            renderThemes();
+          };
+        }
+        wrap.appendChild(btn);
+        list.appendChild(wrap);
+      }
+
       themes.forEach(t => {
         if (t.type === 'admin' && !isAdmin) return;
         if (t.type === 'hacker' && !isAdmin) return;
@@ -1812,7 +1843,6 @@
       });
     }
 
-    let matrixInterval = null;
     function startMatrix() {
         const container = $('matrix-bg');
         if (matrixInterval) clearInterval(matrixInterval);
@@ -1832,7 +1862,6 @@
         }, 100);
     }
 
-    let hackerMatrixInterval = null;
     function startHackerMatrix() {
         const container = $('matrix-bg-hacker');
         if (hackerMatrixInterval) clearInterval(hackerMatrixInterval);
@@ -1853,7 +1882,6 @@
         }, 50);
     }
 
-    let forestInterval = null;
     function startForest() {
         const container = $('forest-fx');
         if (forestInterval) clearInterval(forestInterval);
@@ -2112,7 +2140,6 @@
         } catch(e) { alert('Ошибка: ' + e.message); }
     };
 
-    // Глобальный таймер Лихорадки
     let feverTickInterval = null;
     function startFeverTick(endTime) {
         if (feverTickInterval) clearInterval(feverTickInterval);
@@ -2208,7 +2235,6 @@
       } catch (e) { return null; }
     }
 
-    // Функции для выдачи тем
     $('admGiveThemeBtn').onclick = async () => {
         const p = await getTarget();
         if (!p) return alert('Игрок не найден');
